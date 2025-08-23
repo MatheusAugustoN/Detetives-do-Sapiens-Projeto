@@ -1,0 +1,12 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./backend:/usr/local/service
+    command: ["sh", "-c", "cd /usr/local/service && gradle bootRun --no-daemon"]
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://200.131.220.163:3306/detetives_do_sapiens
+      SPRING_DATASOURCE_USERNAME: detetives_do_sapiens
+      SPRING_DATASOURCE_PASSWORD: detetives_do_sapiens
