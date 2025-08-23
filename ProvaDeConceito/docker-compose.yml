@@ -10,3 +10,12 @@ services:
       SPRING_DATASOURCE_URL: jdbc:mysql://200.131.220.163:3306/detetives_do_sapiens
       SPRING_DATASOURCE_USERNAME: detetives_do_sapiens
       SPRING_DATASOURCE_PASSWORD: detetives_do_sapiens
+
+
+  frontend:
+    build: ./frontend
+    volumes:
+      - ./frontend:/usr/local/service
+    ports:
+      - "5173:5173"
+    command: ["sh", "-c", "cd /usr/local/service/detetives_do_sapiens && npm install && npm run dev -- --host"]
