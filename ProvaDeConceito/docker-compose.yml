@@ -19,3 +19,5 @@ services:
     ports:
       - "5173:5173"
     command: ["sh", "-c", "cd /usr/local/service/detetives_do_sapiens && npm install && npm run dev -- --host"]
+    depends_on:
+      - backend
