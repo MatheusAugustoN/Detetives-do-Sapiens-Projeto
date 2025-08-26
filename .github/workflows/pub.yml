@@ -9,8 +9,8 @@ on:
 jobs:
   build_and_run:
     runs-on: ubuntu-latest
-  
-  steps:
+
+    steps:
     - name: atualiza código da aplicação
       uses: 
         action/Checkout@v2
