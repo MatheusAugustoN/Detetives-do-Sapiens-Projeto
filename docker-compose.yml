@@ -1,0 +1,10 @@
+version: '3.8'
+
+services: 
+  java-app:
+    build: .
+    container_name: PI-PrimeiroAno
+    image: PI-PrimeiroAno-app:latest
+    restart: always
+    ports:
+      - "7000:7000"

@@ -1,0 +1,37 @@
+name: Build and Run Docker Container
+
+on: 
+  workflow_dispatch: # ativação com interação do usuário (click)
+  push: # a cada push do github
+    branches:
+      - teste
+  
+jobs:
+  build_and_run:
+    runs-on: ubuntu-latest
+  
+  steps:
+    - name: atualiza código da aplicação
+      uses: 
+        action/Checkout@v2
+
+    - name: remove o antigo container
+      run: 
+        docker ps -a  --filter "<nome container>" - q | xargs -r docker rm -f
+
+    - name: remove imagem antiga
+      run: 
+        docker images --format "{{.ID}} {{.Repository}}" | grep <nome da imagem> | awk '{print $1}' | xargs -r docker rmi
+
+    - name: executa Docker Compose
+      run: |
+        docker compose up --build -d
+    
+    - name: aguardar para o serviço iniciar
+      run: 
+        sleep 30
+    
+    -name: mostrar container ativos
+      run:
+        docker-compose ps
+
