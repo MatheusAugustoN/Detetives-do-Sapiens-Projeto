@@ -1,10 +1,12 @@
 name: Build and Run Docker Container
 
 on: 
-  workflow_dispatch: # ativação manual
-  push: # a cada push no GitHub
+  workflow_dispatch:
     branches:
-      - teste
+      - teste  # só permite rodar manualmente na branch "teste"
+  push:
+    branches:
+      - teste  # só roda automaticamente no push na branch "teste"
   
 jobs:
   build_and_run:
