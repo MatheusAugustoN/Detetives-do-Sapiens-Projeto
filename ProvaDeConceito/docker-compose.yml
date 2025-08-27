@@ -7,9 +7,9 @@ services:
       - ./backend:/usr/local/service
     command: ["sh", "-c", "cd /usr/local/service && gradle bootRun --no-daemon"]
     environment:
-      SPRING_DATASOURCE_URL: jdbc:mysql://200.131.220.163:3306/detetives_do_sapiens
-      SPRING_DATASOURCE_USERNAME: detetives_do_sapiens
-      SPRING_DATASOURCE_PASSWORD: detetives_do_sapiens
+      SPRING_DATASOURCE_URL: ${DB_URL}
+      SPRING_DATASOURCE_USERNAME: ${DB_USUARIO} 
+      SPRING_DATASOURCE_PASSWORD: ${DB_SENHA}
 
 
   frontend:
