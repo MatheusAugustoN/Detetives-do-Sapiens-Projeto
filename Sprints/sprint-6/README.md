@@ -1,0 +1,1 @@
+Pasta criada para colocar documentos e artefatos usados durante o sprint 6.
