@@ -1,8 +1,0 @@
-services: 
-  java-app:
-    build: .
-    container_name: pi-primeiroano
-    image: pi-primeiroano-app:latest
-    restart: always
-    ports:
-      - "7000:7000"
