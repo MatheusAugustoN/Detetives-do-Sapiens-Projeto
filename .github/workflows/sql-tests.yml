@@ -1,0 +1,40 @@
+name: CI - Testes SQL
+
+on:
+  pull_request:
+    branches: [ "sql-tests" ]
+  push:
+    branches: [ "sql-tests" ]
+
+jobs:
+  sql-tests:
+    name: Testes SQL
+    runs-on: ubuntu-latest
+
+    services:
+      mysql:
+        image: mysql:8.0
+        ports:
+          - 3306:3306
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: testdb
+          MYSQL_USER: testuser
+          MYSQL_PASSWORD: testpass
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=3
+
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v3
+
+      - name: Instalar cliente MySQL
+        run: sudo apt-get install -y mysql-client
+
+      - name: Executar scripts SQL
+        run: |
+          mysql -h 127.0.0.1 -P 3306 -utestuser -ptestpass testdb < sql/test_script.sql
+          mysql -h 127.0.0.1 -P 3306 -utestuser -ptestpass testdb < sql/outro_script.sql
