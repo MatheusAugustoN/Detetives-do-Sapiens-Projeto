@@ -1,0 +1,32 @@
+name: CI - Testes Java
+
+on:
+  pull_request:
+    branches: [ "java-tests" ]
+  push:
+    branches: [ "java-tests" ]
+
+jobs:
+  java-tests:
+    name: Testes Java
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v3
+
+      - name: Configurar Java
+        uses: actions/setup-java@v3
+        with:
+          java-version: "17"
+          distribution: "temurin"
+
+      - name: Cache Maven
+        uses: actions/cache@v3
+        with:
+          path: ~/.m2/repository
+          key: ${{ runner.os }}-maven-${{ hashFiles('**/pom.xml') }}
+          restore-keys: |
+            ${{ runner.os }}-maven-
+
+      - name: Compilar e rodar testes Java
+        run: mvn clean verify -B
