@@ -1,25 +1,33 @@
 services:
   backend:
-    build: ./backend
+    image: eclipse-temurin:17-jdk
+    working_dir: /app
+    volumes:
+      - ./backend:/app
+      - gradle_cache:/root/.gradle
+    command: ["bash","-lc","./gradlew bootRun --no-daemon"]
     ports:
       - "8080:8080"
-    volumes:
-      - ./backend:/usr/local/service
-    command: ["sh", "-c", "cd /usr/local/service && gradle bootRun --no-daemon"]
     environment:
-      SPRING_DATASOURCE_URL: jdbc:mysql://localhost:3306/PI
-      SPRING_DATASOURCE_USERNAME: PI
-      SPRING_DATASOURCE_PASSWORD: ${DB_SENHA}
-
+      SPRING_DATASOURCE_URL: ${DB_URL}
+      SPRING_DATASOURCE_USERNAME: ${DB_USER}
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASS}
 
   frontend:
-    build: ./frontend
+    image: node:20-alpine
+    working_dir: /app
     volumes:
-      - ./frontend:/usr/local/service
+      - ./frontend/detetives_do_sapiens:/app
+      - /app/node_modules            # evita que o bind mount apague node_modules do container
+    command: [ "sh","-c","npm ci && npm run dev -- --host" ]
+    environment:
+      VITE_API_URL: http://localhost:8080
     ports:
       - "5173:5173"
-    command: ["sh", "-c", "cd /usr/local/service/detetives_do_sapiens && npm install && npm run dev -- --host"]
     depends_on:
       - backend
 
 
+volumes:
+  gradle_cache:
+  node_modules:

@@ -3,19 +3,26 @@ package app.DetetivesdoSapiens.entidade;
 import app.entity.Professor;
 import jakarta.persistence.*;
 
-
 @Entity
+@Table(name = "turmas")
 public class Turma {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(nullable = false)
     private String nome;
+
+    @Column(nullable = false)
     private int ano;
+
+    @Column(nullable = false)
     private String turno;
 
-   // @ManyToOne
-   // @JoinColumn(name = "professor_id");
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "professor_id", nullable = false,
+            foreignKey = @ForeignKey(name = "fk_turmas_professor"))
     private Professor professor;
 
     public Long getId() {
