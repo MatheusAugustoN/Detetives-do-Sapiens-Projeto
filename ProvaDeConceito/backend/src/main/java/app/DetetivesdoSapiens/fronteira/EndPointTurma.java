@@ -2,7 +2,7 @@ package app.DetetivesdoSapiens.fronteira;
 
 import app.DetetivesdoSapiens.controladoras.ControladorTurma;
 import app.DetetivesdoSapiens.fronteira.dto.TurmaRequest;
-import app.DetetivesdoSapiens.entidade.Professor;
+import app.entity.Professor;
 import app.DetetivesdoSapiens.entidade.Turma;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

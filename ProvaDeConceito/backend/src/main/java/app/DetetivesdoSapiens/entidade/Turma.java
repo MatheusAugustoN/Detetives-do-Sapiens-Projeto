@@ -1,5 +1,6 @@
 package app.DetetivesdoSapiens.entidade;
 
+import app.entity.Professor;
 import jakarta.persistence.*;
 
 

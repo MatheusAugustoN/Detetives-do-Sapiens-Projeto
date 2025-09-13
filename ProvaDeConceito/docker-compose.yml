@@ -7,8 +7,8 @@ services:
       - ./backend:/usr/local/service
     command: ["sh", "-c", "cd /usr/local/service && gradle bootRun --no-daemon"]
     environment:
-      SPRING_DATASOURCE_URL: ${DB_URL}
-      SPRING_DATASOURCE_USERNAME: ${DB_USUARIO} 
+      SPRING_DATASOURCE_URL: jdbc:mysql://localhost:3306/PI
+      SPRING_DATASOURCE_USERNAME: PI
       SPRING_DATASOURCE_PASSWORD: ${DB_SENHA}
 
 
@@ -21,3 +21,5 @@ services:
     command: ["sh", "-c", "cd /usr/local/service/detetives_do_sapiens && npm install && npm run dev -- --host"]
     depends_on:
       - backend
+
+

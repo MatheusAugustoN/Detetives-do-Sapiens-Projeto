@@ -2,7 +2,7 @@ package app.DetetivesdoSapiens.controladoras;
 
 import app.DetetivesdoSapiens.Repository.TurmaRepository;
 import app.DetetivesdoSapiens.fronteira.dto.TurmaRequest;
-import app.DetetivesdoSapiens.entidade.Professor;
+import app.entity.Professor;
 import app.DetetivesdoSapiens.entidade.Turma;
 import org.springframework.stereotype.Service;
 
