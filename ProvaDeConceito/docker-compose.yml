@@ -14,18 +14,17 @@ services:
       SPRING_DATASOURCE_PASSWORD: ${DB_PASS}
 
   frontend:
-    image: node:20-alpine
-    working_dir: /app
-    volumes:
-      - ./frontend/detetives_do_sapiens:/app
-      - /app/node_modules            # evita que o bind mount apague node_modules do container
-    command: [ "sh","-c","npm ci && npm run dev -- --host" ]
-    environment:
-      VITE_API_URL: http://localhost:8080
+    build:
+      context: ./frontend/detetives_do_sapiens
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: http://localhost:8080   # 👈 usar localhost (visão do navegador)
     ports:
-      - "5173:5173"
+      - "5173:80"
     depends_on:
       - backend
+
+
 
 
 volumes:
