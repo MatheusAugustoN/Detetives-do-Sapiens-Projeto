@@ -17,7 +17,7 @@ const Index = () => {
             <div className="flex items-center justify-center">
                 <PillButton
                     size="large"
-                    onClick={() => navigate("/professora")}
+                    onClick={() => navigate("/selecionar-turma")}
                 >
                     INICIAR
                 </PillButton>

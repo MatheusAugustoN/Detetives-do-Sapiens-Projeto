@@ -5,118 +5,12 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="5ab8e466-73f8-496c-a164-f930680482b7" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/main/java/app/controller/PerguntaController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/app/controller/TurmaController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/app/model/dto/TurmaResponseDto.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/app/service/TurmaService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/.env.example" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/Dockerfile" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/bun.lockb" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/components.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/postcss.config.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/public/favicon.ico" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/public/placeholder.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/public/robots.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/App.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/App.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/api/client.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/api/turmas.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/components/Dialog.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/components/LoadingOverlay.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/components/PillButton.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/components/ui/accordion.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/components/ui/alert-dialog.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/components/ui/alert.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/components/ui/aspect-ratio.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/components/ui/avatar.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/components/ui/badge.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/components/ui/breadcrumb.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/components/ui/button.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/components/ui/calendar.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/components/ui/card.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/components/ui/carousel.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/components/ui/chart.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/components/ui/checkbox.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/components/ui/collapsible.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/components/ui/command.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/components/ui/context-menu.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/components/ui/dialog.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/components/ui/drawer.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/components/ui/dropdown-menu.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/components/ui/form.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/components/ui/hover-card.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/components/ui/input-otp.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/components/ui/input.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/components/ui/label.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/components/ui/menubar.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/components/ui/navigation-menu.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/components/ui/pagination.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/components/ui/popover.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/components/ui/progress.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/components/ui/radio-group.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/components/ui/resizable.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/components/ui/scroll-area.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/components/ui/select.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/components/ui/separator.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/components/ui/sheet.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/components/ui/sidebar.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/components/ui/skeleton.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/components/ui/slider.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/components/ui/sonner.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/components/ui/switch.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/components/ui/table.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/components/ui/tabs.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/components/ui/textarea.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/components/ui/toast.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/components/ui/toaster.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/components/ui/toggle-group.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/components/ui/toggle.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/components/ui/tooltip.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/components/ui/use-toast.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/hooks/use-mobile.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/hooks/use-toast.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/hooks/useTurmas.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/lib/utils.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/pages/Index.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/pages/NotFound.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/pages/professora/Index.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/pages/professora/turmas/Cadastrar.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/pages/professora/turmas/Index.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/tailwind.config.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../.idea/dataSources.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../../.idea/dataSources.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../.idea/gradle.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../../.idea/gradle.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../../.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/build.gradle" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/app/DetetivesDoSapiens.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/app/DetetivesDoSapiens.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/app/DetetivesdoSapiens/Repository/TurmaRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/app/repository/TurmaRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/app/DetetivesdoSapiens/controladoras/ControladorTurma.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/app/DetetivesdoSapiens/entidade/Turma.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/app/model/Turma.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/app/DetetivesdoSapiens/fronteira/EndPointTurma.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/app/DetetivesdoSapiens/fronteira/dto/TurmaRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/app/model/dto/TurmaRequestDto.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/app/Pergunta.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/app/model/Pergunta.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/app/SecurityConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/app/configuration/SecurityConfig.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/app/Teste.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/app/Teste.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/app/boundary/EndPointLogin.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/app/controller/LoginController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/app/boundary/dto/LoginRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/app/model/dto/LoginRequestDto.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/app/boundary/dto/LoginResponse.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/app/model/dto/LoginResponseDto.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/app/control/ControladorAutenticacao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/app/service/AutenticacaoService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/app/entity/Professor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/app/model/Professor.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/app/repository/ProfessorRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/app/repository/ProfessorRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/schema.sql" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/schema.sql" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/../docker-compose.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../frontend/Dockerfile" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/.gitignore" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/eslint.config.js" beforeDir="false" afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/eslint.config.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/index.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/package-lock.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/main.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/main.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/pages/App.tsx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/tsconfig.app.json" beforeDir="false" afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/tsconfig.app.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/tsconfig.json" beforeDir="false" afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/tsconfig.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/tsconfig.node.json" beforeDir="false" afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/tsconfig.node.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/vite.config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/vite.config.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/pages/SelecionarTurma.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/App.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/App.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/api/turmas.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/api/turmas.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/hooks/useTurmas.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/hooks/useTurmas.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/pages/Index.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/pages/Index.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -344,7 +238,7 @@
       <workItem from="1757945674846" duration="158000" />
       <workItem from="1757946265656" duration="1959000" />
       <workItem from="1757959726236" duration="123000" />
-      <workItem from="1757970689052" duration="6700000" />
+      <workItem from="1757970689052" duration="7423000" />
     </task>
     <servers />
   </component>

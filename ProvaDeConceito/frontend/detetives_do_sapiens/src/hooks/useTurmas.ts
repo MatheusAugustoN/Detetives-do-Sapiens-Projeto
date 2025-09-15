@@ -1,6 +1,6 @@
 // src/hooks/useTurmas.ts
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { listTurmas, createTurma, deleteTurma, updateTurma,type UpdateTurmaPayload, type CreateTurmaPayload, type Turma } from "@/api/turmas";
+import { listTurmas, createTurma, listAllTurmas, deleteTurma, updateTurma,type UpdateTurmaPayload, type CreateTurmaPayload, type Turma } from "@/api/turmas";
 import { useToast } from "@/hooks/use-toast";
 
 export type { Turma }; // reusa o tipo da API
@@ -12,6 +12,15 @@ export function useListTurmas(professorId: number) {
     enabled: Number.isFinite(professorId) && professorId > 0,
     retry: 0,
     refetchOnWindowFocus: false,
+  });
+}
+export function useListAllTurmas() {
+  return useQuery({
+    queryKey: ['all-turmas'],
+    queryFn: listAllTurmas,     // agora vai em /turma
+    retry: 0,
+    refetchOnWindowFocus: false,
+    staleTime: 60_000,          // opcional: cache por 1 min
   });
 }
 

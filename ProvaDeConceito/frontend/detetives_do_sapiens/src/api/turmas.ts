@@ -15,6 +15,7 @@ export interface Turma {
   professorId?: number;
 }
 
+
 export interface CreateTurmaPayload {
   nome: string;
   ano: number;
@@ -26,6 +27,24 @@ export interface UpdateTurmaPayload {
   ano: number;
   turno: "MANHA" | "TARDE" | "NOITE";
 }
+
+// GET /turma  -> retorna: [{ id, nome, ano, turno }]
+export async function listAllTurmas(): Promise<Turma[]> {
+  const url = `${API_BASE}/turma`; // <<-- mudou aqui
+
+  const res = await fetch(url, {
+    method: "GET",
+    headers: { "Content-Type": "application/json" },
+  });
+
+  if (!res.ok) {
+    const text = await res.text().catch(() => "");
+    throw new Error(`HTTP ${res.status} ao buscar todas as turmas. ${text}`);
+  }
+
+  return res.json();
+}
+
 
 // GET /turma/professor/{id}/turmas
 export async function listTurmas(professorId: number): Promise<Turma[]> {
