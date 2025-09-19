@@ -8,8 +8,8 @@ const Index = () => {
         <div className="min-h-screen bg-background flex flex-col items-center justify-center p-8">
             {/* Botão PROFESSORA no topo direito */}
             <div className="absolute top-8 right-8">
-                <PillButton onClick={() => navigate("/professora")}>
-                    PROFESSORA
+                <PillButton onClick={() => navigate("/professor(a)")}>
+                    PROFESSOR
                 </PillButton>
             </div>
 

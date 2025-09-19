@@ -2,6 +2,8 @@ package app.model;
 
 import jakarta.persistence.*;
 
+import java.util.Locale;
+
 @Entity
 @Table(name = "turmas")
 public class Turma {
@@ -34,9 +36,7 @@ public class Turma {
     public String getNome() {
         return nome;
     }
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
+    public void setNome(String nome) {this.nome = nome.toUpperCase();}
     public int getAno() {
         return ano;
     }
@@ -47,7 +47,7 @@ public class Turma {
         return turno;
     }
     public void setTurno(String turno){
-        this.turno = turno;
+        this.turno = turno.toUpperCase();
     }
 
     public Professor getProfessor() {
