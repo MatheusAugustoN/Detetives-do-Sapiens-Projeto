@@ -1,20 +1,26 @@
 public class Professor {
 
+    private int idProfessor;
     private String email;
     private String senhaHash;
 
-    public String getEmail(){
-        return email;
+    public int getIdProfessor() {
+        return idProfessor;
     }
 
-    public String getSenhaHash(){
-        return senhaHash;
+    public void setIdProfessor(int idProfessor) {
+        this.idProfessor = idProfessor;
+    }
+
+    public String getEmail(){
+        return email;
     }
 
     public void setEmail(String email){
         this.email = email;
     }
 
+    public void setSenhaHash(String senhaHash){
+        this.senhaHash = senhaHash;
+    }
 }
-
-
