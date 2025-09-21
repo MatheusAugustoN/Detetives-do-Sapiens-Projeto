@@ -3,6 +3,7 @@ public class Turma {
     private String nome;
     private int ano;
     private String turno;
+    private Professor professor;
 
 
     public int getIdTurma() {
@@ -34,9 +35,17 @@ public class Turma {
         this.turno = turno;
     }
 
-    public GetDadosTurma() {
+    public  void ToString() {
         System.out.format("Id da Turma: %d \n " +
                 "Nome da Turma: %s \n" +
                 "Ano letivo: %d Turno: %s \n", idTurma,nome,ano,turno);
+    }
+
+    public Professor getProfessor() {
+        return professor;
+    }
+
+    public void setProfessor(Professor professor) {
+        this.professor = professor;
     }
 }

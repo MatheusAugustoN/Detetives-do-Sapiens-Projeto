@@ -1,4 +1,5 @@
 public class Professor {
+    private int idProfessor;
     private String gmail;
     private String senha;
 
@@ -14,7 +15,10 @@ public class Professor {
         return gmail;
     }
 
-    public String getSenha() {
-        return senha;
+    public int getIdProfessor() {
+        return idProfessor;
+    }
+    public void setIdProfessor(int idProfessor) {
+        this.idProfessor = idProfessor;
     }
 }
