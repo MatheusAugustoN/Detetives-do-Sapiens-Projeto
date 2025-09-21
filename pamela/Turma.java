@@ -4,8 +4,9 @@ public class Turma {
     private String nome;
     private int ano;
     private String turno;
+    private Professor professor;
 
-    public String getDadosTurma(){
+    public String ToString(){
         return "Turma{" +
                 "idTurma = " + idTurma +
                 ", nome = '" + nome +
@@ -44,5 +45,15 @@ public class Turma {
     public void setTurno(String turno) {
         this.turno = turno;
     }
+
+    public Professor getProfessor() {
+        return professor;
+    }
+
+    public void setProfessor(Professor professor) {
+        this.professor = professor;
+    }
+
+    
 
 }
