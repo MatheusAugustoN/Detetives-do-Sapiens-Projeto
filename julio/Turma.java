@@ -25,4 +25,20 @@ public class Turma {
     public void setTurno(String turno){
         this.turno = turno;
     }
+
+    public int getIdTurma(){
+        return id_Turma;
+    }
+
+    public String getNome(){
+        return nome;
+    }
+    
+    public int getAno(){
+        return ano;
+    }
+
+    public String getTurno(){
+        return turno;
+    }
 }

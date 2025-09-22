@@ -3,13 +3,10 @@ package julio;
 public class Professor {
     private String email;
     private String senhaHash;
+    private int idProfessor;
 
     public String getEmail(){
         return email;
-    }
-
-    public String getSenha(){
-        return senhaHash;
     }
 
     public void setEmail(String email){
@@ -18,5 +15,13 @@ public class Professor {
 
     public void setSenhaHash(String senhaHash){
         this.senhaHash = senhaHash;
+    }
+
+    public void setIdProfessor(int idProfessor){
+        this.idProfessor = idProfessor;
+    }
+
+    public int getIdProfessor(){
+        return idProfessor;
     }
 }
