@@ -2,12 +2,14 @@
 public class Turma{
 
     private int idTurma;
+    private Professor professor;
     private String nome;
     private int ano;
     private String turno;
 
-    public Turma(int idTurma, String nome, int ano, String turno){
+    public Turma(int idTurma, Professor professor, String nome, int ano, String turno){
         this.idTurma = idTurma;
+        this.professor = professor;
         this.nome = nome;
         this.ano = ano;
         this.turno = turno;
@@ -19,6 +21,14 @@ public class Turma{
 
     public void setIdTurma(int idTurma){
         this.idTurma = idTurma;
+    }
+
+    public Professor getProfessor() {
+        return professor;
+    }
+
+    public void setProfessor(Professor professor) {
+        this.professor = professor;
     }
 
     public String getNome(){
@@ -45,7 +55,8 @@ public class Turma{
         this.turno = turno;
     }
 
-    public String getDadosTurma(){
+    @Override
+    public String toString(){
         return "Turma{" +
                 "idTurma=" + idTurma +
                 ", nome='" + nome +
