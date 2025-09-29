@@ -32,3 +32,12 @@ CREATE TABLE IF NOT EXISTS turmas (
             ON DELETE CASCADE
             ON UPDATE CASCADE
 );
+
+CREATE TABLE IF NOT EXISTS sessao(
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    turma_id BIGINT NOT NULL,
+    CONSTRAINT fk_sessao_turmas
+        FOREIGN KEY (turma_id) REFERENCES turmas(id)
+            ON DELETE CASCADE
+            ON UPDATE CASCADE
+    );

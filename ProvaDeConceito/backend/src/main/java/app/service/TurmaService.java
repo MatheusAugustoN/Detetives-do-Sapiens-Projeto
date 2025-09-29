@@ -62,6 +62,11 @@ public class TurmaService {
     }
 
     public TurmaResponseDto buscarTurma(Long id) {
+
         return turmaRepository.buscarTurmaEspecifica(id);
+    }
+
+    public Turma buscarTurmaEntity(Long id){
+        return turmaRepository.buscarTurmaEntity(id);
     }
 }

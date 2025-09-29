@@ -131,5 +131,16 @@ public class TurmaRepository {
     """;
 
         return jdbcTemplate.queryForObject(sql, TURMA_RESPONSE_MAPPER, id);
+
     }
+    public Turma buscarTurmaEntity(Long id) {
+        String sql = """
+        SELECT id, nome, ano, turno
+        FROM turmas
+        WHERE id = ?
+    """;
+
+        return jdbcTemplate.queryForObject(sql, TURMA_RM, id);
+    }
+
 }
