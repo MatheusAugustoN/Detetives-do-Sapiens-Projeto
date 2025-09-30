@@ -32,29 +32,27 @@ public class SessaoRepository {
         sessao.setTurma(turma);
         return sessao;
     };
-
-    //Salvar sessao
-    public Sessao criarSessao(Turma turma) {
+    //Salva uma nova sessao no banco de dados
+    //parametros - o objeto sessao a ser persistido
+    //return - o objeto sessao, com o Id gerado pelo banco
+    public Sessao salvarSessao(Sessao sessao){
         String sql = """
-            INSERT INTO sessao (turma_id)
-            VALUES (?)
+                INSERT INTO sessao (turma_id)
+                VALUES (?)
         """;
-
         KeyHolder keyHolder = new GeneratedKeyHolder();
 
-        jdbcTemplate.update(con -> {
+        jdbcTemplate.update(con ->{
             PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
-            ps.setLong(1, turma.getId());
+            ps.setLong(1, sessao.getTurma().getId());
             return ps;
-        }, keyHolder);
-
-        Sessao sessao = new Sessao();
+        } , keyHolder);
+        //atribui a chave gerada de volta ao objeto original
         Optional.ofNullable(keyHolder.getKey())
                 .ifPresent(key -> sessao.setIdSessao(key.longValue()));
-
-        sessao.setTurma(turma);
         return sessao;
     }
+
 
     //Buscar uma sessao pelo seu Id
     public Optional<Sessao> acharPeloId(Long id){
@@ -63,7 +61,6 @@ public class SessaoRepository {
                 FROM sessao
                 WHERE id = ?
         """;
-
         try{
             Sessao sessao = jdbcTemplate.queryForObject(sql, SESSAO_RM, id);
             return Optional.ofNullable(sessao);
@@ -71,5 +68,12 @@ public class SessaoRepository {
             //Se queryForObject nao encontrar resultados, lança essa exceçao
             return Optional.empty();
         }
+    }
+
+    //deleta uma sessao do banco de dados pelo seu id
+    //parametros - id da sessao a ser deletada
+    public void deleteById(Long id) {
+        String sql = "DELETE FROM sessao WHERE id = ?";
+        jdbcTemplate.update(sql, id);
     }
 }

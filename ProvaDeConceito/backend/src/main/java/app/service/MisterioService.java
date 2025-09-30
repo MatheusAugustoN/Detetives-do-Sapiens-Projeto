@@ -6,6 +6,7 @@ import app.model.Pista;
 import app.model.Resposta;
 
 import app.model.dto.AvaliacaoRequestDto;
+import app.model.dto.MisterioResponseDto;
 import app.repository.MisterioRepository;
 import app.repository.PistaRepository;
 import app.repository.RespostaRepository;
@@ -97,5 +98,8 @@ public class MisterioService {
 
         return acertou;
     }
-    
+
+    public MisterioResponseDto listarMisterioSessao(Long sessaoId) {
+        return new MisterioResponseDto();
+    }
 }

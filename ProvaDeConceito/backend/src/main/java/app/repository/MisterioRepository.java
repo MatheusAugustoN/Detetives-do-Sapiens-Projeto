@@ -80,6 +80,19 @@ public class MisterioRepository {
         }
     }
 
+    /**
+     * funcao para contar o numero total de misterios cadastrados no banco de dados
+     * essencial para a validação no SessaoService, para comecar o jogo.
+     * return - numero total de misterios como um long
+      */
+
+    public long count(){
+        String sql = "SELECT COUNT(*) FROM misterios";
+        // O queryForObject é usado para consultas que retornam um unico valor
+        // O long.class indica que esperamos que o resultado seja um numero
+        Long total =  jdbcTemplate.queryForObject(sql, Long.class);
+        // retorna o total ou 0, se o resultado for nulo.
+        return (total != null) ? total : 0;}
     };
 
 

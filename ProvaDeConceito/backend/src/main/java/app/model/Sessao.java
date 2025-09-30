@@ -7,7 +7,16 @@ public class Sessao {
         private Turma turma;
         private List<Misterio> misterios;
 
-        //Getters
+        //construtor padrao - vazio
+        public Sessao() {
+        }
+
+        //construtor que recebe Turma
+        public Sessao(Turma turma){
+            this.turma = turma;
+        }
+
+    //Getters
         public long getIdSessao() {
             return IdSessao;
         }
