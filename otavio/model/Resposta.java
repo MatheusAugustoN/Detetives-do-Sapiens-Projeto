@@ -5,6 +5,14 @@ public class Resposta  {
     private String categoria;
     private long misterioID;
 
+    public Resposta(long id, String descricao, int ordem, String categoria, long misterioID) {
+        this.id = id;
+        this.descricao = descricao;
+        this.ordem = ordem;
+        this.categoria = categoria;
+        this.misterioID = misterioID;
+    }
+
     public long getId() {
         return id;
     }

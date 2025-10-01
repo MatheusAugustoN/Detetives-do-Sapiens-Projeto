@@ -4,6 +4,13 @@ public class Pista{
     private String tipo;
     private long misterioID;
 
+    public Pista(long id, String conteudo, String tipo, long misterioID) {
+        this.id = id;
+        this.conteudo = conteudo;
+        this.tipo = tipo;
+        this.misterioID = misterioID;
+    }
+
     public long getId() {
         return id;
     }

@@ -5,6 +5,14 @@ public class Progresso{
     private boolean resolvido;
     private int pontuacaoObtida;
 
+    public Progresso(long id, int sessaoID, long misterioID, boolean resolvido, int pontuacaoObtida) {
+        this.id = id;
+        this.sessaoID = sessaoID;
+        this.misterioID = misterioID;
+        this.resolvido = resolvido;
+        this.pontuacaoObtida = pontuacaoObtida;
+    }
+
     public long getId() {
         return id;
     }
