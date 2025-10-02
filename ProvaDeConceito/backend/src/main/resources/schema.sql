@@ -34,7 +34,7 @@ CREATE TABLE IF NOT EXISTS turmas (
 );
 
 CREATE TABLE IF NOT EXISTS sessao(
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    id_sessao BIGINT AUTO_INCREMENT PRIMARY KEY,
     turma_id BIGINT NOT NULL,
     CONSTRAINT fk_sessao_turmas
         FOREIGN KEY (turma_id) REFERENCES turmas(id)

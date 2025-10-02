@@ -16,7 +16,7 @@ public class SessaoResponseDTO {
         this.sessaoId = sessao.getIdSessao();
         this.turmaId = sessao.getTurma().getId();
         //adicionar os dados que nao estao na entidade
-        this.status = "ATIVA";
+        this.status = sessao.getStatusSessao().name();
         this.dataInicio = LocalDateTime.now();
     }
 

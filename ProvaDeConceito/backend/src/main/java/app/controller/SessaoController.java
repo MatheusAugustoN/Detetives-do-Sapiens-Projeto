@@ -52,10 +52,11 @@ public class SessaoController {
      * return - ResponseEntity com o status 200 OK e o corpo da sessao que foi finalizada(deletada)
      */
 
-@DeleteMapping("/{idSessao}")
+@PutMapping("/{idSessao}/finalizar")
     public ResponseEntity<SessaoResponseDTO> finalizarSessao(@PathVariable Long idSessao){
         Sessao sessaoFinalizada = sessaoService.finalizarSessao(idSessao);
-        return ResponseEntity.ok().body(new SessaoResponseDTO(sessaoFinalizada));
+        SessaoResponseDTO responseDTO = new SessaoResponseDTO(sessaoFinalizada);
+        return ResponseEntity.ok(responseDTO);
 }
 
 }

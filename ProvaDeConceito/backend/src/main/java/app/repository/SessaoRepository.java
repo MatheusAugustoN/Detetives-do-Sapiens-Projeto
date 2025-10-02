@@ -1,6 +1,7 @@
 package app.repository;
 
 import app.model.Sessao;
+import app.model.StatusSessao;
 import app.model.Turma;
 import app.service.SessaoService;
 import lombok.RequiredArgsConstructor;
@@ -24,8 +25,8 @@ public class SessaoRepository {
     //Rowmapper para converter em um objeto Sessao
     private static final RowMapper<Sessao> SESSAO_RM = (rs, i) ->{
         Sessao sessao = new Sessao();
-        sessao.setIdSessao(rs.getLong("sessaoId"));
-
+        sessao.setIdSessao(rs.getLong("id_sessao"));
+        sessao.setStatusSessao(StatusSessao.valueOf(rs.getString("status")));
         //Mapeia a chave estrangeira para um objeto Turma
         Turma turma = new Turma();
         turma.setId(rs.getLong("turmaId"));
@@ -37,14 +38,15 @@ public class SessaoRepository {
     //return - o objeto sessao, com o Id gerado pelo banco
     public Sessao salvarSessao(Sessao sessao){
         String sql = """
-                INSERT INTO sessao (turma_id)
-                VALUES (?)
+                INSERT INTO sessao (turma_id, status)
+                VALUES (?, ?)
         """;
         KeyHolder keyHolder = new GeneratedKeyHolder();
 
         jdbcTemplate.update(con ->{
             PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
             ps.setLong(1, sessao.getTurma().getId());
+            ps.setString(2,sessao.getStatusSessao().name());
             return ps;
         } , keyHolder);
         //atribui a chave gerada de volta ao objeto original
@@ -57,9 +59,9 @@ public class SessaoRepository {
     //Buscar uma sessao pelo seu Id
     public Optional<Sessao> acharPeloId(Long id){
         String sql = """
-                SELECT id, turma_id
+                SELECT id_sessao, turma_id, status
                 FROM sessao
-                WHERE id = ?
+                WHERE id_sessao = ?
         """;
         try{
             Sessao sessao = jdbcTemplate.queryForObject(sql, SESSAO_RM, id);
@@ -70,10 +72,16 @@ public class SessaoRepository {
         }
     }
 
-    //deleta uma sessao do banco de dados pelo seu id
-    //parametros - id da sessao a ser deletada
-    public void deleteById(Long id) {
-        String sql = "DELETE FROM sessao WHERE id = ?";
-        jdbcTemplate.update(sql, id);
+   //Metodo que atualiza o status da sessao existente no banco de dados
+    public void atualizarStatusSessao(Sessao sessao){
+        String sql = """
+                UPDATE sessao
+                SET status = ?
+                WHERE id_sessao = ?
+        """;
+        jdbcTemplate.update(sql, sessao.getStatusSessao().name(), sessao.getIdSessao());
+
     }
+
+
 }

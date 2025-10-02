@@ -4,6 +4,7 @@ import app.exception.BusinessRuleException;
 import app.exception.ResourceNotFoundException;
 import app.model.Misterio;
 import app.model.Sessao;
+import app.model.StatusSessao;
 import app.model.Turma;
 import app.repository.MisterioRepository;
 import app.repository.SessaoRepository;
@@ -65,19 +66,21 @@ public class SessaoService {
 
     /**
      * Finalização de uma sessao - CSU02
-     * Logica é encontrar a sessao, deletá-la e retornar o objeto que foi removido para confirmar a operação
+     * Logica é encontrar a sessao, altera seu status para FINALIZADA e persiste a mudança
      * parametros - idSessao - id da sessao a ser removida
      * return - o objeto sessao que foi removido
      * throws - ResourceNotFoundException se a sessao nao foi encontrada
      */
     public Sessao finalizarSessao(Long idSessao){
-        //Achar a sessao pelo id dela
-        Sessao sessaoParaFinalizar = sessaoRepository.acharPeloId(idSessao)
-                .orElseThrow( () -> new ResourceNotFoundException("Sessao com id " +idSessao+ "nao encontrada."));
-        //Deleta a sessao
-        sessaoRepository.deleteById(idSessao);
-        //retorna o objeto que foi deletado
-        return sessaoParaFinalizar;
+        //Achar a sessao pelo id dela e retorna excessao se nao achar
+        Sessao sessao = sessaoRepository.acharPeloId(idSessao)
+                .orElseThrow(() -> new ResourceNotFoundException("Sessão com id " + idSessao + "nao encontrada."));
+        //Altera o status do objeto em memoria, para FINALIZADA
+        sessao.setStatusSessao(StatusSessao.FINALIZADA);
+        //Persistir a mudanca no banco de dados
+        sessaoRepository.salvarSessao(sessao);
+        //retorna o objeto atualizado
+        return sessao;
     }
 
 }

@@ -4,9 +4,8 @@ import java.util.List;
 
 public class Misterio {
     private Long id;
-    private String categoria;
+    private String titulo;
     private String solucao;
-    private Boolean status;
     private List<String> pistas;
     private List<String> respostas;
 
@@ -14,16 +13,12 @@ public class Misterio {
     public Long getId(){
         return id;
     }
-    public String getCategoria(){
-        return categoria;
+    public String getTitulo(){
+        return titulo;
     }
 
     public String getSolucao(){
         return solucao;
-    }
-
-    public Boolean getStatus(){
-        return status;
     }
 
     public List<String> getPistas(){
@@ -39,16 +34,12 @@ public class Misterio {
         this.id = id;
     }
 
-    public void setCategoria(String categoria){
-        this.categoria = categoria;
+    public void setTitulo(String titulo){
+        this.titulo = titulo;
     }
 
     public void setSolucao(String solucao){
         this.solucao = solucao;
-    }
-
-    public void setStatus(Boolean status){
-        this.status = status;
     }
 
     public void setPistas(List<String> pistas){
