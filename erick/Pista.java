@@ -1,15 +1,15 @@
 public class Pista {
     
-    public long id;
+    public long idPista;
     public String conteudo;
     public String tipo;
     public long misterioID;
 
     public long getIdPista() {
-        return id;
+        return idPista;
     }
     public void setIdPista(long id) {
-        this.id = id;
+        this.idPista = id;
     }
     public String getConteudoPista() {
         return conteudo;

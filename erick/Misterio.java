@@ -2,7 +2,7 @@ import java.util.List;
 
 public class Misterio {
     
-    public long id;
+    public long idMisterio;
     public String categoria;
     public String solucao;
     public boolean status;
@@ -10,10 +10,10 @@ public class Misterio {
     public List <Resposta> respostas;
     
     public long getIdMisterio() {
-        return id;
+        return idMisterio;
     }
     public void setIdMisterio(long id) {
-        this.id = id;
+        this.idMisterio = id;
     }
     public String getCategoriaMisterio() {
         return categoria;

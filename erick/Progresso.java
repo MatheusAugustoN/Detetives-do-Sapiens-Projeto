@@ -1,15 +1,16 @@
 public class Progresso {
-     private float idProgresso;
+    
+    private int idProgresso;
     private int sessaoId;
-    private float misterioId;
+    private int misterioId;
     private boolean resolvido;
     private int pontuacaoObtida;
 
-    public float getIdProgresso() {
+    public int getIdProgresso() {
         return idProgresso;
     }
 
-    public void setIdProgresso(float idProgresso) {
+    public void setIdProgresso(int idProgresso) {
         this.idProgresso = idProgresso;
     }
 

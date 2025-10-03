@@ -1,23 +1,23 @@
-public class Progresso {
-    private long id;
+public class Resposta {
+    private long idResposta;
     private String descricao;
     private int ordem;
     private String categoria;
     private long misterioID;
     
-    public float getIdResposta() {
+    public long getIdResposta() {
         return idResposta;
     }
 
-    public void setIdResposta(float idResposta) {
+    public void setIdResposta(long idResposta) {
         this.idResposta = idResposta;
     }
 
-    public float getDescricaoResposta() {
+    public String getDescricaoResposta() {
         return descricao;
     }
 
-    public void setDescricaoResposta(float descricao) {
+    public void setDescricaoResposta(String descricao) {
         this.descricao = descricao;
     }
 
