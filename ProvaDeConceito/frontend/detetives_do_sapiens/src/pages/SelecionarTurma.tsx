@@ -3,11 +3,14 @@ import { PillButton } from "@/components/PillButton";
 import { useListAllTurmas } from "@/hooks/useTurmas";
 import { useState } from "react";
 import { Volume2 } from "lucide-react";
+import {Sessao} from "@/api/sessao.ts";
+import {useCreateSession} from "@/hooks/useSessao.ts";
 
 const SelecionarTurma = () => {
     const navigate = useNavigate();
     const { data: turmas, isLoading, error } = useListAllTurmas();
     const [selectedTurma, setSelectedTurma] = useState<number | null>(null);
+    const { startSession, sessao, loading: creating, error: createError } = useCreateSession();
 
     const getTurnoDisplay = (turno: string) => {
         switch (turno) {
@@ -18,25 +21,45 @@ const SelecionarTurma = () => {
         }
     };
 
-    const handleIniciar = () => {
+    const handleIniciar = async () => {
         if (selectedTurma) {
-            // Navigate to some activity page with the selected turma
-            // For now, navigate to professora dashboard as placeholder
-            navigate("/professora");
+            const turma = turmas?.find((t) => t.id === selectedTurma);
+            if (turma) {
+                try {
+                    const novaSessao = await startSession(turma);
+                    navigate("/jogo/misterio", { state: {sessao: novaSessao } });
+                } catch (e) {
+                    console.error("Erro ao criar sessão:", e);
+                }
+            }
         }
     };
 
     return (
-        <div className="min-h-screen bg-background flex flex-col items-center p-8">
+        <div className="relative min-h-screen flex flex-col items-center p-8 overflow-hidden">
+            {/* Background em vídeo */}
+            <video
+                autoPlay
+                loop
+                muted
+                playsInline
+                className="absolute top-0 left-0 w-full h-full object-cover -z-10"
+            >
+                <source src="/assets/video_background2.mp4" type="video/mp4" />
+            </video>
+
+            {/* Overlay leve para contraste */}
+            <div className="absolute top-0 left-0 w-full h-full bg-white/30 -z-10"></div>
+
             {/* Título */}
-            <div className="mb-8">
+            <div className="mb-8 z-10">
                 <div className="bg-pill-yellow text-pill-text border-2 border-pill-border rounded-full px-8 py-3 font-extrabold shadow-[2px_4px_0px_rgba(0,0,0,0.35)]">
                     SELECIONE SUA TURMA
                 </div>
             </div>
 
-            {/* Área de conteúdo - card grande com bordas arredondadas */}
-            <div className="flex-1 w-full max-w-3xl bg-content-bg border-2 border-content-border rounded-3xl p-8 mb-8">
+            {/* Área de conteúdo */}
+            <div className="flex-1 w-full max-w-3xl bg-content-bg border-2 border-content-border rounded-3xl p-8 mb-8 z-10">
                 {isLoading && (
                     <div className="flex items-center justify-center h-64">
                         <div className="text-center">
@@ -101,13 +124,11 @@ const SelecionarTurma = () => {
             </div>
 
             {/* Botões inferiores */}
-            <div className="flex items-center justify-between w-full max-w-3xl">
-                {/* Botão de som */}
+            <div className="flex items-center justify-between w-full max-w-3xl z-10">
                 <div className="bg-pill-yellow text-pill-text border-2 border-pill-border rounded-2xl p-3 font-extrabold shadow-[2px_4px_0px_rgba(0,0,0,0.35)] cursor-pointer hover:bg-pill-yellow/90 transition-colors">
                     <Volume2 size={24} />
                 </div>
 
-                {/* Botão Iniciar */}
                 <PillButton
                     size="large"
                     onClick={handleIniciar}
@@ -116,7 +137,6 @@ const SelecionarTurma = () => {
                     INICIAR
                 </PillButton>
 
-                {/* Botão Voltar */}
                 <PillButton
                     variant="secondary"
                     onClick={() => navigate("/")}

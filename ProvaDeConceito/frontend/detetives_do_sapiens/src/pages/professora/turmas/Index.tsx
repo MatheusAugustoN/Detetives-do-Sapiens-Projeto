@@ -236,7 +236,9 @@ const TurmasList = () => {
     };
 
     return (
-        <div className="min-h-screen bg-background flex flex-col items-center p-8">
+        <div className="min-h-screen bg-cover bg-center bg-no-repeat flex flex-col items-center p-8"
+             style={{ backgroundImage: "url('/assets/background_image.png')" }}
+        >
             <div className="mb-8">
                 <div className="bg-pill-yellow text-pill-text border-2 border-pill-border rounded-full px-8 py-3 font-extrabold shadow-[2px_4px_0px_rgba(0,0,0,0.35)]">
                     TURMAS CADASTRADAS

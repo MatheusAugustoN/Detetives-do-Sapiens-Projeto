@@ -1,3 +1,5 @@
+import {  getHeaders } from "./client";
+
 // src/api/turmas.ts
 const API_BASE =
     (import.meta.env.VITE_API_URL as string)?.replace(/\/+$/, "") ||
@@ -63,14 +65,24 @@ export async function listTurmas(professorId: number): Promise<Turma[]> {
 export async function createTurma(payload: CreateTurmaPayload): Promise<Turma> {
   const res = await fetch(`${API_BASE}/turma`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: getHeaders(),       // inclui Content-Type + Authorization (se houver token)
+    credentials: "include",      // <-- mantenha se o backend autentica por cookie de sessão
     body: JSON.stringify(payload),
   });
+
+  // Unauthorized / Forbidden
+  if (res.status === 401 || res.status === 403) {
+    const msg = (await res.text().catch(() => "")) || "Não autorizado.";
+    const err: any = new Error(msg);
+    err.type = "unauthorized";
+    throw err;
+  }
 
   if (!res.ok) {
     let bodyText = "";
     try { bodyText = await res.text(); } catch {}
 
+    // tenta interpretar JSON com erros de validação do Spring
     try {
       const json = bodyText ? JSON.parse(bodyText) : {};
       if (json && (json.fieldErrors || json.errors)) {
@@ -92,7 +104,7 @@ export async function createTurma(payload: CreateTurmaPayload): Promise<Turma> {
         throw err;
       }
     } catch {
-      // resposta não era JSON — segue texto puro
+      // não era JSON; segue com texto puro
     }
 
     const err: any = new Error(bodyText || `HTTP ${res.status}`);
@@ -100,7 +112,8 @@ export async function createTurma(payload: CreateTurmaPayload): Promise<Turma> {
     throw err;
   }
 
-  return res.json(); // agora seu backend devolve o DTO com id
+  // sucesso
+  return res.json(); // espera DTO com id
 }
 
 //DELETE TURMA

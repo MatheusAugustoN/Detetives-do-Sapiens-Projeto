@@ -98,7 +98,9 @@ const CadastrarTurma = () => {
 
   return (
       <>
-        <div className="min-h-screen bg-background flex flex-col items-center justify-center p-8">
+        <div className="min-h-screen bg-cover bg-center bg-no-repeat flex flex-col items-center justify-center p-8"
+             style={{ backgroundImage: "url('/assets/background_image.png')" }}
+        >
           <div className="bg-content-bg border-2 border-content-border rounded-3xl p-8 w-full max-w-md">
             <div className="mb-8 text-center">
               <div className="bg-pill-yellow text-pill-text border-2 border-pill-border rounded-full px-6 py-3 font-extrabold shadow-[2px_4px_0px_rgba(0,0,0,0.35)] inline-block">

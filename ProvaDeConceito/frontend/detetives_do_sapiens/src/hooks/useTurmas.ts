@@ -14,7 +14,7 @@ export function useListTurmas(professorId: number) {
     refetchOnWindowFocus: false,
   });
 }
-export function useListAllTurmas() {
+export function   useListAllTurmas() {
   return useQuery({
     queryKey: ['all-turmas'],
     queryFn: listAllTurmas,     // agora vai em /turma
