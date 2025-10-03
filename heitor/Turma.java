@@ -3,6 +3,7 @@ public class Turma {
     private String nome;
     private int ano;
     private String turno;
+    private String Professor;
 
     public Turma (int idTurma, String nome, int ano, String turno){
         this.ano = ano;
@@ -11,11 +12,11 @@ public class Turma {
         this.turno = turno;
     }
 
-    public String getDadosTurma(){
+    public String toString(){
         return "turma:" + idTurma +
                 "ano:" + ano +
                 "turno:" + turno +
-                "nome:" + ano;
+                "nome:" + nome;
     }
 
     public void setNome(String nome) {
