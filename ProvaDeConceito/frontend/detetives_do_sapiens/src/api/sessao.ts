@@ -1,7 +1,7 @@
-import axios, { AxiosError } from 'axios';
-import {Turma} from "@/api/turmas.ts";
-import {Misterio} from "@/api/misterios.ts";
-import {getHeaders} from "@/api/client.ts";
+import axios from "axios";
+import { Turma } from "@/api/turmas.ts";
+import { Misterio } from "@/api/misterios.ts";
+import { getHeaders } from "@/api/client.ts";
 
 const API_BASE =
     (import.meta.env.VITE_API_URL as string)?.replace(/\/+$/, "") ||
@@ -10,25 +10,30 @@ const API_BASE =
 export const api = axios.create({
     baseURL: API_BASE,
     headers: {
-        'Content-Type': 'application/json',
+        "Content-Type": "application/json",
     },
-    // Para casos onde o backend usa sessão/cookie
     withCredentials: false,
 });
 
-export interface Sessao{
-    id: number;
+// Interfaces alinhadas ao backend
+
+export interface Sessao {
+    idSessao: number;
     turma: Turma;
     misterios: Misterio[];
+    statusSessao: string;
 }
 
-//Post /sessao -> retora:[{id}]
-export async function createSession(turma: Turma): Promise<Sessao> {
+// POST /sessao -> retorna Sessao completa
+export async function createSession(
+    idTurma: number,
+    n_misterios: number
+): Promise<Sessao> {
     try {
-        const res = await fetch(`${API_BASE}/sessao`, {
+        const res = await fetch(`${API_BASE}/sessao/${idTurma}`, {
             method: "POST",
             headers: getHeaders(),
-            body: JSON.stringify({ turmaId: turma.id }),
+            body: JSON.stringify({ n_misterios }),
         });
 
         if (!res.ok) {
@@ -41,48 +46,58 @@ export async function createSession(turma: Turma): Promise<Sessao> {
         console.error("Erro ao criar sessão, retornando mock:", err);
 
         // 🔹 MOCK fallback
-        const mockSessao: Sessao = {
-            id: -1, // id negativo para indicar mock
-            turma,
+        const mockSessao: {
+            idSessao: number;
+            statusSessao: string;
+            turma: {
+                id: number;
+                nome: string;
+                ano: number;
+                turno: string;
+                professor: { id: number; email: string; hashSenha: string }
+            };
+            misterios: {
+                id: number;
+                titulo: string;
+                pistas: ({ id: number; conteudo: string; tipo: string } | {
+                    id: number;
+                    conteudo: string;
+                    tipo: string
+                } | { id: number; conteudo: string; tipo: string })[];
+                respostas: ({ id: number; descricao: string; ordem: number; tipo: string; status: boolean } | {
+                    id: number;
+                    descricao: string;
+                    ordem: number;
+                    tipo: string;
+                    status: boolean
+                })[]
+            }[]
+        } = {
+            idSessao: -1,
+            statusSessao: "ATIVA",
+            turma: {
+                id: 1,
+                nome: "Turma Mock",
+                ano: 5,
+                turno: "MANHA",
+                professor: { id: 1, email: "mock@teste.com", hashSenha: "123" },
+            },
             misterios: [
                 {
                     id: 1,
-                    categoria: "Quem sou eu?",
-                    status: true,
+                    titulo: "Quem sou eu?",
                     pistas: [
                         { id: 1, conteudo: "L E _ _", tipo: "TEXTO" },
-                        { id: 2, conteudo: "https://upload.wikimedia.org/wikipedia/commons/7/73/Lion_waiting_in_Namibia.jpg", tipo: "IMAGEM" },
-                        { id: 3, conteudo: "https://gfxsounds.com/wp-content/uploads/2021/06/African-male-lion-roaring.mp3", tipo: "AUDIO" },
-                        { id: 4, conteudo: "É o Leão", tipo: "TEXTO" }
+                        { id: 2, conteudo: "...", tipo: "IMAGEM" },
+                        { id: 3, conteudo: "...", tipo: "AUDIO" },
                     ],
                     respostas: [
-                        { id: 1, conteudo: "https://upload.wikimedia.org/wikipedia/commons/7/73/Lion_waiting_in_Namibia.jpg", tipo: "IMAGEM", status: true },
-                        { id: 2, conteudo: "Elefante", tipo: "TEXTO", status: false },
-                        { id: 3, conteudo: "Girafa", tipo: "TEXTO", status: false },
-                        { id: 4, conteudo: "Hiena", tipo: "TEXTO", status: false },
-                    ],
-                },
-                {
-                    id: 2,
-                    categoria: "Descubra o objeto",
-                    status: true,
-                    pistas: [
-                        { id: 1, conteudo: "Sou usado para escrever", tipo: "TEXTO" },
-                        { id: 2, conteudo: "https://png.pngtree.com/png-clipart/20201224/ourlarge/pngtree-blue-fountain-pen-cartoon-illustration-png-image_2607236.jpg", tipo: "IMAGEM" },
-                        { id: 3, conteudo: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3", tipo: "AUDIO" },
-                        { id: 4, conteudo: "PQP é a caneta", tipo: "TEXTO" }
-                    ],
-                    respostas: [
-                        { id: 1, conteudo: "Caneta", tipo: "TEXTO", status: true },
-                        { id: 2, conteudo: "Mesa", tipo: "TEXTO", status: false },
-                        { id: 3, conteudo: "Borracha", tipo: "TEXTO", status: false },
-                        { id: 4, conteudo: "Caderno", tipo: "TEXTO", status: false },
+                        { id: 1, descricao: "Leão", ordem: 1, tipo: "TEXTO", status: true },
+                        { id: 2, descricao: "Elefante", ordem: 2, tipo: "TEXTO", status: false },
                     ],
                 },
             ],
         };
-
-
 
         return mockSessao;
     }

@@ -5,9 +5,8 @@ import java.util.List;
 public class Misterio {
     private Long id;
     private String titulo;
-    private String solucao;
-    private List<String> pistas;
-    private List<String> respostas;
+    private List<Pista> pistas;
+    private List<Resposta> respostas;
 
     //Getters
     public Long getId(){
@@ -17,15 +16,11 @@ public class Misterio {
         return titulo;
     }
 
-    public String getSolucao(){
-        return solucao;
-    }
-
-    public List<String> getPistas(){
+    public List<Pista> getPistas(){
         return pistas;
     }
 
-    public List<String> getRespostas(){
+    public List<Resposta> getRespostas(){
         return respostas;
     }
 
@@ -38,19 +33,12 @@ public class Misterio {
         this.titulo = titulo;
     }
 
-    public void setSolucao(String solucao){
-        this.solucao = solucao;
-    }
-
-    public void setPistas(List<String> pistas){
+    public void setPistas(List<Pista> pistas){
         this.pistas = pistas;
     }
 
-    public void setRespostas(List<String> respostas){
+    public void setRespostas(List<Resposta> respostas){
         this.respostas = respostas;
     }
-
-
-
 
 }

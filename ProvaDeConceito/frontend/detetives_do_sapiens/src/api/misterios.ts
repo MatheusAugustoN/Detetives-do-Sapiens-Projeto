@@ -19,18 +19,19 @@ export interface Pista{
     tipo: string;
 }
 
-export interface Resposta{
+export interface Resposta {
     id: number;
-    conteudo: string;
+    descricao: string;
+    ordem: number;
     tipo: string;
     status: boolean;
 }
 
-export interface Misterio{
+export interface Misterio {
     id: number;
-    categoria: string;
-    status: boolean;
+    titulo: string;
     pistas: Pista[];
     respostas: Resposta[];
 }
+
 

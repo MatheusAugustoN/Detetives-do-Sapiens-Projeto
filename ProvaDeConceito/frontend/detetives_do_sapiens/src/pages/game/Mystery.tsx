@@ -1,33 +1,8 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { PillButton } from "@/components/PillButton";
-
-export interface Pista {
-    id: number;
-    conteudo: string;
-    tipo: "TEXTO" | "IMAGEM" | "AUDIO";
-}
-
-export interface Resposta {
-    id: number;
-    conteudo: string;
-    tipo: "TEXTO" | "IMAGEM" | "AUDIO";
-    status: boolean; // true = correta
-}
-
-export interface Misterio {
-    id: number;
-    categoria: string;
-    status: boolean;
-    pistas: Pista[];
-    respostas: Resposta[];
-}
-
-export interface Sessao {
-    id: number;
-    turma: { id: number; nome: string; ano: number; turno: string };
-    misterios: Misterio[];
-}
+import {Sessao} from "@/api/sessao.ts";
+import {Pista, Resposta} from "@/api/misterios.ts";
 
 const Mystery = () => {
     const navigate = useNavigate();
@@ -64,6 +39,12 @@ const Mystery = () => {
     const respostas = misterio.respostas.filter(r => !removedAnswers.includes(r.id));
 
     const handleAnswerClick = (resposta: Resposta) => {
+        if (currentAudio) {
+            currentAudio.pause();
+            currentAudio.currentTime = 0;
+            setCurrentAudio(null);
+        }
+
         if (resposta.status) {
             setShowSuccessPopup(true);
         } else {
@@ -75,6 +56,12 @@ const Mystery = () => {
     };
 
     const handleNextMystery = () => {
+        if (currentAudio) {
+            currentAudio.pause();
+            currentAudio.currentTime = 0;
+            setCurrentAudio(null);
+        }
+
         setShowSuccessPopup(false);
         setRemovedAnswers([]);
         setCurrentClueIndex(0);
@@ -134,9 +121,9 @@ const Mystery = () => {
                     </div>
                 );
             case "IMAGEM":
-                return <img src={r.conteudo} alt="Resposta" className="w-full h-full flex justify-center items-center p-[15px]" />;
+                return <img src={r.descricao} alt="Resposta" className="w-full h-full flex justify-center items-center p-[15px]" />;
             default: // TEXTO
-                return <span className="block text-center w-full">{r.conteudo}</span>;
+                return <span className="block text-center w-full">{r.descricao}</span>;
         }
     };
 
@@ -147,7 +134,7 @@ const Mystery = () => {
         >
             {/* Título */}
             <h1 className="text-3xl font-extrabold text-center bg-white/70 rounded-lg p-2 mb-6">
-                Mistério {misterioIndex + 1}: {misterio.categoria}
+                Mistério {misterioIndex + 1}: {misterio.titulo}
             </h1>
 
             {/* Pistas - sempre lado a lado */}

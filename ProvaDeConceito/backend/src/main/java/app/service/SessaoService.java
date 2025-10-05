@@ -6,12 +6,11 @@ import app.model.Misterio;
 import app.model.Sessao;
 import app.model.StatusSessao;
 import app.model.Turma;
-import app.repository.MisterioRepository;
-import app.repository.SessaoRepository;
-import app.repository.TurmaRepository;
+import app.repository.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -20,11 +19,13 @@ import java.util.List;
 public class SessaoService {
 
         //Injecao de dependencia dos repositorios necessarios
-        private MisterioRepository misterioRepository;
-        private SessaoRepository sessaoRepository;
-        private TurmaRepository turmaRepository;
+        private final MisterioRepository misterioRepository;
+        private final SessaoRepository sessaoRepository;
+        private final TurmaRepository turmaRepository;
+    private final PistaRepository pistaRepository;
+    private final RespostaRepository respostaRepository;
 
-        //implementado no caso de uso 3?
+    //implementado no caso de uso 3?
    //     public Sessao CriarSessao(long turmaId){
    //         Turma turma = turmaService.buscarTurmaEntity(turmaId);
    //         Sessao sessao =  sessaoRepository.criarSessao(turma);
@@ -41,28 +42,38 @@ public class SessaoService {
         * throws - BusinessRuleException Se não houver mistérios cadastrados no sistema.
        */
 
-       public Sessao iniciarNovoJogo(Long idTurma){
-           // verificar se a turma existe
+       @Transactional
+       public Sessao iniciarNovoJogo(Long idTurma, List<Misterio> misterios) {
+           // 1. Verificar se a turma existe
            Turma turma;
-           try{
+           try {
                turma = turmaRepository.buscarTurmaEntity(idTurma);
-           } catch(EmptyResultDataAccessException e){
-               //se o repositorio nao achar a turma, lanca essa excecao
-               //pegamos ela e lançamos a excecao de negocio padronizada
-               throw new ResourceNotFoundException("Turma com id " + idTurma + "não encontrada.");
+           } catch (EmptyResultDataAccessException e) {
+               throw new ResourceNotFoundException("Turma com id " + idTurma + " não encontrada.");
            }
 
-           //verificar a regra de negocio - deve haver ao menos um misterio disponivel
-           if(misterioRepository.count() == 0){
-               throw new BusinessRuleException("Não é possivel iniciar o jogo, pois nao há mistérios.");
+           // 2. Verificar regra de negócio - deve haver ao menos um mistério no banco
+           if (misterioRepository.count() == 0) {
+               throw new BusinessRuleException("Não é possível iniciar o jogo, pois não há mistérios cadastrados.");
            }
 
-           //Se todas as validações passaram, criar a nova sessão
+           // 3. Criar a nova sessão
            Sessao novaSessao = new Sessao(turma);
+           Sessao sessaoCriada = sessaoRepository.salvarSessao(novaSessao);
 
-           // Persistir a nova sessao no banco de dados usando o repositorio
-           return sessaoRepository.salvarSessao(novaSessao);
+           // 4. Persistir os vínculos sessão ↔ mistérios
+           for (Misterio misterio : misterios) {
+               misterioRepository.adicionarMisterioNaSessao(sessaoCriada.getIdSessao(), misterio.getId());
+               misterio.setPistas(pistaRepository.retornaPistasVinculadasMisterio(misterio));
+               misterio.setRespostas(respostaRepository.alternativasMisterioID(misterio));
+           }
+
+           // 5. Popular a lista de mistérios na sessão (para retorno na API)
+           sessaoCriada.setMisterios(misterios);
+
+           return sessaoCriada;
        }
+
 
     /**
      * Finalização de uma sessao - CSU02

@@ -12,65 +12,56 @@ import java.util.Optional;
 
 @Repository
 @RequiredArgsConstructor
-
 public class MisterioRepository {
     private final JdbcTemplate jdbcTemplate;
 
-    private static final RowMapper<Misterio> MISTERIO_RM = (rs, i) ->{
+    private static final RowMapper<Misterio> MISTERIO_RM = (rs, i) -> {
         Misterio misterio = new Misterio();
         misterio.setId(rs.getLong("id"));
-        misterio.setCategoria(rs.getString("categoria"));
-        misterio.setSolucao(rs.getString("solucao"));
-        misterio.setStatus(rs.getBoolean("status"));
-
+        misterio.setTitulo(rs.getString("titulo"));
         return misterio;
     };
 
-    public List<Misterio> todosMisterios(){
+    // --------------------------
+    // CRUD BÁSICO
+    // --------------------------
+    public List<Misterio> todosMisterios() {
         String sql  = """
-    SELECT id, categoria, solucao, status 
-    FROM misterios
-    """;
+            SELECT id, titulo
+            FROM misterios
+        """;
         return jdbcTemplate.query(sql, MISTERIO_RM);
     }
+
     public List<Misterio> sorteiaMisterio(int limite) {
         String sql = """
-        SELECT id, categoria, solucao, status 
-        FROM misterios 
-        ORDER BY RANDOM() LIMIT ?
+            SELECT id, titulo
+            FROM misterios
+            ORDER BY RAND() LIMIT ?
         """;
         return jdbcTemplate.query(sql, MISTERIO_RM, limite);
     }
 
     public Optional<Misterio> buscaMisterio(Long id) {
         String sql = """
-                     SELECT id, categoria, solucao, status  +
-                     FROM misterios  +
-                     WHERE id = ?
-                     """;
+            SELECT id, titulo
+            FROM misterios
+            WHERE id = ?
+        """;
         try {
             Misterio misterio = jdbcTemplate.queryForObject(sql, MISTERIO_RM, id);
             return Optional.ofNullable(misterio);
         } catch (EmptyResultDataAccessException e) {
             return Optional.empty();
         }
-    }
-
-    public List<Misterio> buscaCategoriaMisterio(String categoria) {
-        String sql = """
-        SELECT id, categoria, solucao, status 
-        FROM misterios 
-        WHERE categoria = ?
-        """;
-        return jdbcTemplate.query(sql, MISTERIO_RM, categoria);
     }
 
     public Optional<Misterio> proximoMisterio(Long id) {
         String sql = """
-        SELECT id, categoria, solucao, status 
-        FROM misterios 
-        WHERE id > ? 
-        ORDER BY id ASC LIMIT 1
+            SELECT id, titulo
+            FROM misterios
+            WHERE id > ?
+            ORDER BY id ASC LIMIT 1
         """;
         try {
             Misterio misterio = jdbcTemplate.queryForObject(sql, MISTERIO_RM, id);
@@ -80,20 +71,59 @@ public class MisterioRepository {
         }
     }
 
-    /**
-     * funcao para contar o numero total de misterios cadastrados no banco de dados
-     * essencial para a validação no SessaoService, para comecar o jogo.
-     * return - numero total de misterios como um long
-      */
-
-    public long count(){
+    public long count() {
         String sql = "SELECT COUNT(*) FROM misterios";
-        // O queryForObject é usado para consultas que retornam um unico valor
-        // O long.class indica que esperamos que o resultado seja um numero
-        Long total =  jdbcTemplate.queryForObject(sql, Long.class);
-        // retorna o total ou 0, se o resultado for nulo.
-        return (total != null) ? total : 0;}
-    };
+        Long total = jdbcTemplate.queryForObject(sql, Long.class);
+        return (total != null) ? total : 0;
+    }
 
+    // --------------------------
+    // RELAÇÃO SESSÃO ↔ MISTÉRIO
+    // --------------------------
 
+    /**
+     * Retorna todos os mistérios vinculados a uma sessão
+     */
+    public List<Misterio> buscarPorSessao(Long sessaoId) {
+        String sql = """
+            SELECT m.id, m.titulo
+            FROM misterios m
+            INNER JOIN sessao_misterios sm ON m.id = sm.misterio_id
+            WHERE sm.sessao_id = ?
+        """;
+        return jdbcTemplate.query(sql, MISTERIO_RM, sessaoId);
+    }
 
+    /**
+     * Vincula um mistério a uma sessão
+     */
+    public void adicionarMisterioNaSessao(Long sessaoId, Long misterioId) {
+        String sql = """
+            INSERT INTO sessao_misterios (sessao_id, misterio_id)
+            VALUES (?, ?)
+        """;
+        jdbcTemplate.update(sql, sessaoId, misterioId);
+    }
+
+    /**
+     * Remove o vínculo entre mistério e sessão
+     */
+    public void removerMisterioDaSessao(Long sessaoId, Long misterioId) {
+        String sql = """
+            DELETE FROM sessao_misterios
+            WHERE sessao_id = ? AND misterio_id = ?
+        """;
+        jdbcTemplate.update(sql, sessaoId, misterioId);
+    }
+
+    /**
+     * Remove todos os vínculos de uma sessão (resetar a sessão)
+     */
+    public void limparMisteriosDaSessao(Long sessaoId) {
+        String sql = """
+            DELETE FROM sessao_misterios
+            WHERE sessao_id = ?
+        """;
+        jdbcTemplate.update(sql, sessaoId);
+    }
+}

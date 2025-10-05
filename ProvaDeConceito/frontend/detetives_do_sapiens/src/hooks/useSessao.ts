@@ -11,7 +11,7 @@ export function useCreateSession() {
         setLoading(true);
         setError(null);
         try {
-            const result = await createSession(turma);
+            const result = await createSession(turma.id, 5);
             setSessao(result);
             return result;
         } catch (err: any) {

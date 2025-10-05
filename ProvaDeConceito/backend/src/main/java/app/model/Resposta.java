@@ -1,13 +1,14 @@
 package app.model;
 
-import java.util.List;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 public class Resposta {
     private Long id;
     private String descricao;
     private int ordem;
-    private String categoria;
-    private Long misterioID;
+    private String tipo;
+    @JsonIgnore
+    private Misterio misterioID;
     private Boolean status;
     //Getters
     public Long getId() {
@@ -22,11 +23,11 @@ public class Resposta {
         return ordem;
     }
 
-    public String getCategoria() {
-        return categoria;
+    public String getTipo() {
+        return tipo;
     }
 
-    public Long getMisterioID() {
+    public Misterio getMisterioID() {
         return misterioID;
     }
 
@@ -47,11 +48,11 @@ public class Resposta {
         this.ordem = ordem;
     }
 
-    public void setCategoria(String categoria) {
-        this.categoria = categoria;
+    public void setTipo(String tipo) {
+        this.tipo = tipo;
     }
 
-    public void setMisterioID(Long misterioID) {
+    public void setMisterioID(Misterio misterioID) {
         this.misterioID = misterioID;
     }
 

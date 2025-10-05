@@ -33,10 +33,10 @@ public class MisterioService {
     /**
      * Sorteia uma lista de mistérios aleatórios para a sessão.
      */
-    public List<Misterio> sortearMisterios(Long sessaoId, int qtd) {
+    public List<Misterio> sortearMisterios(int qtd) {
         List<Misterio> sorteados = misterioRepository.sorteiaMisterio(qtd);
         if (sorteados.isEmpty()) {
-            throw new IllegalArgumentException("Nenhum mistério disponível para a sessão " + sessaoId);
+            throw new IllegalArgumentException("Nenhum mistério disponível para a sessão " );
         }
         return sorteados;
     }
@@ -44,10 +44,10 @@ public class MisterioService {
     /**
      * Sorteia pistas aleatórias de um mistério.
      */
-    public List<Pista> sortearPistas(Long misterioId, int qtd) {
-        List<Pista> pistas = pistaRepository.retornaPistasVinculadasMisterio(misterioId);
+    public List<Pista> sortearPistas(Misterio misterio, int qtd) {
+        List<Pista> pistas = pistaRepository.retornaPistasVinculadasMisterio(misterio);
         if (pistas.isEmpty()) {
-            throw new IllegalArgumentException("Nenhuma pista encontrada para o mistério: " + misterioId);
+            throw new IllegalArgumentException("Nenhuma pista encontrada para o mistério: " + misterio);
         }
         Collections.shuffle(pistas, random);
         return pistas.stream().limit(qtd).collect(Collectors.toList());
@@ -61,7 +61,7 @@ public class MisterioService {
                 .orElseThrow(() -> new IllegalArgumentException("Mistério não encontrado: " + misterioId));
 
         Resposta correta = respostaRepository.buscaCorretaMisterio(misterioId);
-        List<Resposta> incorretas = respostaRepository.buscaIncorretaCategoria(misterio.getCategoria(), 3);
+        List<Resposta> incorretas = respostaRepository.buscaIncorretas( 3);
 
         if (incorretas.size() < 3) {
             throw new IllegalArgumentException("Não há alternativas incorretas suficientes.");
@@ -88,9 +88,9 @@ public class MisterioService {
 
         Resposta correta = respostaRepository.buscaCorretaMisterio(misterioId);
 
-        if (Boolean.TRUE.equals(misterio.getStatus())) {
+        /*if (Boolean.TRUE.equals(misterio.getStatus())) {
             throw new IllegalStateException("Este mistério já foi resolvido.");
-        }
+        }*/
 
         boolean acertou = correta.getId().equals(respostaId);
 
