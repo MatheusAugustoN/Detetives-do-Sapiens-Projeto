@@ -36,6 +36,7 @@ public class Misterio {
     public void setPistas(List<Pista> pistas){
         this.pistas = pistas;
     }
+    
 
     public void setRespostas(List<Resposta> respostas){
         this.respostas = respostas;
