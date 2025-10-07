@@ -2,13 +2,13 @@ public class Pista{
     private long id;
     private String conteudo;
     private String tipo;
-    private long misterioID;
+    private long misterioId;
 
-    public Pista(long id, String conteudo, String tipo, long misterioID) {
+    public Pista(long id, String conteudo, String tipo, long misterioId) {
         this.id = id;
         this.conteudo = conteudo;
         this.tipo = tipo;
-        this.misterioID = misterioID;
+        this.misterioId = misterioId;
     }
 
     public long getId() {
@@ -35,11 +35,11 @@ public class Pista{
         this.tipo = tipo;
     }
 
-    public long getMisterioID() {
-        return misterioID;
+    public long getMisterioId() {
+        return misterioId;
     }
 
-    public void setMisterioID(long misterioID) {
-        this.misterioID = misterioID;
+    public void setMisterioId(long misterioId) {
+        this.misterioId = misterioId;
     }
 }

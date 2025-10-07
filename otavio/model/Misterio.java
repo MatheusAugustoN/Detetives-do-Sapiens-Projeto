@@ -7,6 +7,10 @@ public class Misterio{
     private List<Pista> pistas;
     private List<Resposta> respostas;
 
+    public Misterio(){
+
+    }
+
     public Misterio(long id, String categoria, String solucao, boolean status, List<Pista> pistas, List<Resposta> respostas) {
         this.id = id;
         this.categoria = categoria;
