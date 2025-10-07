@@ -42,4 +42,5 @@ public class Pista{
     public void setMisterioId(long misterioId) {
         this.misterioId = misterioId;
     }
+    
 }
