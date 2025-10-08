@@ -1,10 +1,10 @@
 public class Progresso {
 
-    public long id;
-    public int sessaoID;
-    public long misterioID;
-    public boolean resolvido;
-    public int pontuacaoObtida;
+    private long id;
+    private int sessaoID;
+    private long misterioID;
+    private boolean resolvido;
+    private int pontuacaoObtida;
 
     public long getId() {
         return id;
