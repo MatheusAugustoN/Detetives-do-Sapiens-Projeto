@@ -27,7 +27,7 @@ public class Misterio {
     public void setSolucao(String solucao) {
         this.solucao = solucao;
     }
-    public boolean getStatus() {
+    public boolean isStatus() {
         return status;
     }
     public void setStatus(boolean status) {
