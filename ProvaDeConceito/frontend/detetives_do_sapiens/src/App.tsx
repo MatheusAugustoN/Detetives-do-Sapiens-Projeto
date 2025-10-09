@@ -35,15 +35,13 @@ export default function App() {
                             <Route path="/selecionar-turma" element={<SelecionarTurma />} />
 
                             {/* Login público da professora */}
-                            <Route path="/professora/login" element={<Login />} />
+                            <Route path="/login" element={<Login />} />
 
                             {/* Área da professora – protegida */}
                             <Route
                                 path="/professora"
                                 element={
-                                    <RequireAuth>
                                         <ProfessoraDashboard />
-                                    </RequireAuth>
                                 }
                             />
                             <Route

@@ -20,7 +20,7 @@ const Index = () => {
 
             {/* Botão PROFESSORA no topo direito */}
             <div className="absolute top-8 right-8">
-                <PillButton onClick={() => navigate("/professora")}>
+                <PillButton onClick={() => navigate("/login")}>
                     PROFESSORA
                 </PillButton>
             </div>
