@@ -5,7 +5,7 @@ public class Progresso {
     private int misterioId;
     private boolean resolvido;
     private int pontuacaoObtida;
-    private long tempoResoluçãoMs
+    private long tempoResolucaoMs;
 
     public int getIdProgresso() {
         return idProgresso;
@@ -27,7 +27,7 @@ public class Progresso {
         return misterioId;
     }
 
-    public void setMisterioId(float misterioId) {
+    public void setMisterioId(int misterioId) {
         this.misterioId = misterioId;
     }
 
@@ -44,11 +44,11 @@ public class Progresso {
     }
 
     public long getTempoResolucaoMs(){
-        return tempoResoluçãoMs;
+        return tempoResolucaoMs;
     }
 
-    public long setTempoResolucaoMs(tempoResolucao){
-        this.tempoResoluçãoMs = tempoResolucao;
+    public void setTempoResolucaoMs(long tempoResolucao){
+        this.tempoResolucaoMs = tempoResolucao;
     }
 
     public void setPontuacaoObtida(int pontuacaoObtida) {

@@ -1,33 +1,33 @@
 public class Pista {
     
-    public long idPista;
-    public String conteudo;
-    public String tipo;
-    public long misterioID;
+    private long idPista;
+    private String conteudo;
+    private String tipo;
+    private long misterioId;
 
     public long getIdPista() {
         return idPista;
     }
-    public void setIdPista(long id) {
-        this.idPista = id;
+    public void setIdPista(long idPista) {
+        this.idPista = idPista;
     }
-    public String getConteudoPista() {
+    public String getConteudo() {
         return conteudo;
     }
-    public void setConteudoPista(String conteudo) {
+    public void setConteudo(String conteudo) {
         this.conteudo = conteudo;
     }
-    public String getTipoPista() {
+    public String getTipo() {
         return tipo;
     }
-    public void setTipoPista(String tipo) {
+    public void setTipo(String tipo) {
         this.tipo = tipo;
     }
-    public long getMisterioID() {
-        return misterioID;
+    public long getMisterioId() {
+        return misterioId;
     }
-    public void setMisterioID(long misterioID) {
-        this.misterioID = misterioID;
+    public void setMisterioId(long misterioId) {
+        this.misterioId = misterioId;
     }
 
 }

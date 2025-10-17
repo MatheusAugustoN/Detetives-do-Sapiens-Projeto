@@ -3,7 +3,7 @@ public class Resposta {
     private String descricao;
     private int ordem;
     private String categoria;
-    private long misterioID;
+    private long misterioId;
     
     public long getIdResposta() {
         return idResposta;
@@ -13,35 +13,35 @@ public class Resposta {
         this.idResposta = idResposta;
     }
 
-    public String getDescricaoResposta() {
+    public String getDescricao() {
         return descricao;
     }
 
-    public void setDescricaoResposta(String descricao) {
+    public void setDescricao(String descricao) {
         this.descricao = descricao;
     }
 
-    public int getOrdemResposta() {
+    public int getOrdem() {
         return ordem;
     }
 
-    public void setOrdemResposta(int ordem) {
+    public void setOrdem(int ordem) {
         this.ordem = ordem;
     }
 
-    public String getCategoriaResposta() {
+    public String getCategoria() {
         return categoria;
     }
 
-    public void setCategoriaResposta(String categoria) {
+    public void setCategoria(String categoria) {
         this.categoria = categoria;
     }
 
-    public float getMisterioId() {
+    public long getMisterioId() {
         return misterioId;
     }
 
-    public void setMisterioId(float misterioId) {
+    public void setMisterioId(long misterioId) {
         this.misterioId = misterioId;
     }
 }
