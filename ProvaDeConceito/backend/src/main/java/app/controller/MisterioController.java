@@ -41,8 +41,7 @@ public class MisterioController {
 
     @PostMapping("/{id}/resposta")
     public ResponseEntity<?> avaliarResposta(
-            @PathVariable("id") Long sessaoId,
-            @RequestBody @Valid AvaliacaoRequestDto avaliacaoDto) {
+            @PathVariable("id") Long sessaoId,  @RequestBody @Valid AvaliacaoRequestDto avaliacaoDto) {
         try {
             // O serviço retorna o resultado da avaliação, como o progresso atualizado.
             // O tipo de retorno pode ser ajustado (ex: ProgressoDto, Boolean, etc.).

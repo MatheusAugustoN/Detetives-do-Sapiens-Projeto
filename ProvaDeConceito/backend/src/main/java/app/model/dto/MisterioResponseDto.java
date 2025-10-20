@@ -10,3 +10,4 @@ public class MisterioResponseDto {
     private List<String> pistas;
     private List<PistaDto> alternativas;
 }
+

@@ -4,22 +4,26 @@ import java.util.List;
 
 public class Misterio {
     private Long id;
-    private String titulo;
+    private String categoria;
     private String solucao;
     private List<String> pistas;
     private List<String> respostas;
+
 
     //Getters
     public Long getId(){
         return id;
     }
-    public String getTitulo(){
-        return titulo;
+
+    public String getCategoria(){
+        return categoria;
     }
 
     public String getSolucao(){
         return solucao;
     }
+
+    public Boolean getStatus(){return status;}
 
     public List<String> getPistas(){
         return pistas;
@@ -34,13 +38,15 @@ public class Misterio {
         this.id = id;
     }
 
-    public void setTitulo(String titulo){
-        this.titulo = titulo;
+    public void setCategoria(String titulo){
+        this.categoria = titulo;
     }
 
     public void setSolucao(String solucao){
         this.solucao = solucao;
     }
+
+    public  void setStatus(Boolean status){this.status = status;}
 
     public void setPistas(List<String> pistas){
         this.pistas = pistas;
