@@ -1,5 +1,6 @@
 package app.repository;
 
+import app.model.Misterio;
 import app.model.Resposta;
 import lombok.RequiredArgsConstructor;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -19,39 +20,43 @@ public class RespostaRepository {
         resposta.setId(rs.getLong("id"));
         resposta.setDescricao(rs.getString("descricao"));
         resposta.setOrdem(rs.getInt("ordem"));
-        resposta.setCategoria(rs.getString("categoria"));
-        resposta.setMisterioID(rs.getLong("misterio_id"));
+        resposta.setTipo(rs.getString("tipo")); // ← banco usa 'tipo', objeto usa 'tipo'
+        resposta.setStatus(rs.getBoolean("status"));
+
+        Misterio misterio = new Misterio();
+        misterio.setId(rs.getLong("misterio_id"));
+        resposta.setMisterioID(misterio);
+
         return resposta;
     };
 
-    public List<Resposta> alternativasMisterioID(Long misterioID) {
+    public List<Resposta> alternativasMisterioID(Misterio misterio) {
         String sql = """
-        SELECT id, descricao, ordem, categoria , misterio_id 
-        FROM respostas 
-        WHERE misterio_id = ?
+            SELECT id, descricao, ordem, tipo, status, misterio_id 
+            FROM respostas 
+            WHERE misterio_id = ?
         """;
-        return jdbcTemplate.query(sql, RESPOSTA_RM, misterioID);
+        return jdbcTemplate.query(sql, RESPOSTA_RM, misterio.getId());
     }
 
-    public List<Resposta> buscaIncorretaCategoria(String categoria, int limite) {
+    public List<Resposta> buscaIncorretas(int limite) {
         String sql = """
-                SELECT r.id, r.descricao, r.ordem, r.categoria, r.misterio_id
-                FROM respostas r
-                JOIN misterios m ON r.misterio_id = m.id
-                WHERE r.categoria = ? AND r.descricao <> m.solucao
-                ORDER BY RANDOM()
-                LIMIT ?
-                """;
-        return jdbcTemplate.query(sql, RESPOSTA_RM, categoria, limite);
+            SELECT r.id, r.descricao, r.ordem, r.tipo, r.status, r.misterio_id
+            FROM respostas r
+            WHERE r.status = false
+            ORDER BY RANDOM()
+            LIMIT ?
+        """;
+        return jdbcTemplate.query(sql, RESPOSTA_RM, limite);
     }
 
     public Resposta buscaCorretaMisterio(Long misterioID) {
         String sql = """
-                SELECT r.id, r.descricao, r.ordem, r.categoria, r.misterio_id
-                FROM respostas r
-                JOIN misterios m ON r.misterio_id = m.id
-                WHERE r.misterio_id = ? AND r.descricao = m.solucao
-                """;
+            SELECT r.id, r.descricao, r.ordem, r.tipo, r.status, r.misterio_id
+            FROM respostas r
+            WHERE r.misterio_id = ? AND r.status = true
+            LIMIT 1
+        """;
         return jdbcTemplate.queryForObject(sql, RESPOSTA_RM, misterioID);
     }
 }

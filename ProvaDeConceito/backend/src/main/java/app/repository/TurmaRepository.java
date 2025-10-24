@@ -14,7 +14,6 @@ import org.springframework.stereotype.Repository;
 import java.sql.PreparedStatement;
 import java.sql.Statement;
 import java.util.List;
-import java.util.Objects;
 import java.util.Optional;
 
 @Repository
@@ -37,7 +36,6 @@ public class TurmaRepository {
         return turma;
     };
 
-
     private static final RowMapper<TurmaResponseDto> TURMA_RESPONSE_MAPPER = (rs, rowNum) ->
             new TurmaResponseDto(
                     rs.getLong("id"),
@@ -46,8 +44,6 @@ public class TurmaRepository {
                     rs.getString("turno")
             );
 
-
-    // (Opcional) overload por id, útil quando você só tem o id:
     public List<Turma> listarTurmasDoProfessor(long professorId) {
         String sql = """
             SELECT id, nome, ano, turno, professor_id
@@ -102,14 +98,13 @@ public class TurmaRepository {
         );
 
         if (updated == 0) {
-            // tanto pode ser "não existe" quanto "não pertence a este professor"
             throw new IllegalArgumentException("Turma não encontrada ou sem permissão para alterar.");
         }
 
         final String sqlSelect = """
-            SELECT id, nome, ano, turno
-              FROM turmas
-             WHERE id = ? AND professor_id = ?
+            SELECT id, nome, ano, turno, professor_id
+            FROM turmas
+            WHERE id = ? AND professor_id = ?
         """;
 
         return jdbcTemplate.queryForObject(sqlSelect, TURMA_RESPONSE_MAPPER, id, professorId);
@@ -117,7 +112,7 @@ public class TurmaRepository {
 
     public List<TurmaResponseDto> buscarTurmas() {
         String sql = """
-        SELECT id, nome, ano, turno
+        SELECT id, nome, ano, turno, professor_id
         FROM turmas
     """;
         return jdbcTemplate.query(sql, TURMA_RESPONSE_MAPPER);
@@ -125,22 +120,19 @@ public class TurmaRepository {
 
     public TurmaResponseDto buscarTurmaEspecifica(Long id) {
         String sql = """
-        SELECT id, nome, ano, turno
+        SELECT id, nome, ano, turno, professor_id
         FROM turmas
         WHERE id = ?
     """;
-
         return jdbcTemplate.queryForObject(sql, TURMA_RESPONSE_MAPPER, id);
-
     }
+
     public Turma buscarTurmaEntity(Long id) {
         String sql = """
-        SELECT id, nome, ano, turno
+        SELECT id, nome, ano, turno, professor_id
         FROM turmas
         WHERE id = ?
     """;
-
         return jdbcTemplate.queryForObject(sql, TURMA_RM, id);
     }
-
 }

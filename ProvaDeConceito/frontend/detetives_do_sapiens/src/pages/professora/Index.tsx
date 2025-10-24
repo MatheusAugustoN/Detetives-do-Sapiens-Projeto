@@ -5,7 +5,9 @@ const ProfessoraDashboard = () => {
     const navigate = useNavigate();
 
     return (
-        <div className="min-h-screen bg-background flex flex-col items-center justify-center p-8">
+        <div className="min-h-screen bg-cover bg-center bg-no-repeat flex flex-col items-center justify-center p-8"
+             style={{ backgroundImage: "url('/assets/background_image.png')" }}
+        >
             {/* Botões principais centralizados */}
             <div className="flex flex-col gap-6 items-center">
                 <PillButton

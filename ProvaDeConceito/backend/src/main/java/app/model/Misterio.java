@@ -8,6 +8,9 @@ public class Misterio {
     private String solucao;
     private List<String> pistas;
     private List<String> respostas;
+    private String titulo;
+    private List<Pista> pistas;
+    private List<Resposta> respostas;
 
 
     //Getters
@@ -26,10 +29,11 @@ public class Misterio {
     public Boolean getStatus(){return status;}
 
     public List<String> getPistas(){
+    public List<Pista> getPistas(){
         return pistas;
     }
 
-    public List<String> getRespostas(){
+    public List<Resposta> getRespostas(){
         return respostas;
     }
 
@@ -49,14 +53,13 @@ public class Misterio {
     public  void setStatus(Boolean status){this.status = status;}
 
     public void setPistas(List<String> pistas){
+    public void setPistas(List<Pista> pistas){
         this.pistas = pistas;
     }
+    
 
-    public void setRespostas(List<String> respostas){
+    public void setRespostas(List<Resposta> respostas){
         this.respostas = respostas;
     }
-
-
-
 
 }

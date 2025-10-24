@@ -3,7 +3,6 @@ package app.repository;
 import app.model.Sessao;
 import app.model.StatusSessao;
 import app.model.Turma;
-import app.service.SessaoService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -22,66 +21,64 @@ public class SessaoRepository {
 
     private final JdbcTemplate jdbcTemplate;
 
-    //Rowmapper para converter em um objeto Sessao
-    private static final RowMapper<Sessao> SESSAO_RM = (rs, i) ->{
+    // RowMapper para converter em um objeto Sessao
+    private static final RowMapper<Sessao> SESSAO_RM = (rs, i) -> {
         Sessao sessao = new Sessao();
         sessao.setIdSessao(rs.getLong("id_sessao"));
-        sessao.setStatusSessao(StatusSessao.valueOf(rs.getString("status")));
-        //Mapeia a chave estrangeira para um objeto Turma
+        sessao.setStatusSessao(StatusSessao.valueOf(rs.getString("status_sessao")));
+
+        // Mapeia a chave estrangeira para um objeto Turma
         Turma turma = new Turma();
-        turma.setId(rs.getLong("turmaId"));
+        turma.setId(rs.getLong("turma_id"));
         sessao.setTurma(turma);
+
         return sessao;
     };
-    //Salva uma nova sessao no banco de dados
-    //parametros - o objeto sessao a ser persistido
-    //return - o objeto sessao, com o Id gerado pelo banco
-    public Sessao salvarSessao(Sessao sessao){
+
+    // Salva uma nova sessão no banco de dados
+    public Sessao salvarSessao(Sessao sessao) {
         String sql = """
-                INSERT INTO sessao (turma_id, status)
+                INSERT INTO sessoes (turma_id, status_sessao)
                 VALUES (?, ?)
         """;
         KeyHolder keyHolder = new GeneratedKeyHolder();
 
-        jdbcTemplate.update(con ->{
+        jdbcTemplate.update(con -> {
             PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
             ps.setLong(1, sessao.getTurma().getId());
-            ps.setString(2,sessao.getStatusSessao().name());
+            ps.setString(2, sessao.getStatusSessao().name());
             return ps;
-        } , keyHolder);
-        //atribui a chave gerada de volta ao objeto original
+        }, keyHolder);
+
+        // atribui a chave gerada de volta ao objeto original
         Optional.ofNullable(keyHolder.getKey())
                 .ifPresent(key -> sessao.setIdSessao(key.longValue()));
+
         return sessao;
     }
 
-
-    //Buscar uma sessao pelo seu Id
-    public Optional<Sessao> acharPeloId(Long id){
+    // Buscar uma sessão pelo seu Id
+    public Optional<Sessao> acharPeloId(Long id) {
         String sql = """
-                SELECT id_sessao, turma_id, status
-                FROM sessao
+                SELECT id_sessao, turma_id, status_sessao
+                FROM sessoes
                 WHERE id_sessao = ?
         """;
-        try{
+        try {
             Sessao sessao = jdbcTemplate.queryForObject(sql, SESSAO_RM, id);
             return Optional.ofNullable(sessao);
-        }  catch (EmptyResultDataAccessException e){
-            //Se queryForObject nao encontrar resultados, lança essa exceçao
+        } catch (EmptyResultDataAccessException e) {
             return Optional.empty();
         }
     }
 
-   //Metodo que atualiza o status da sessao existente no banco de dados
-    public void atualizarStatusSessao(Sessao sessao){
+    // Método que atualiza o status da sessão existente no banco de dados
+    public void atualizarStatusSessao(Sessao sessao) {
         String sql = """
-                UPDATE sessao
-                SET status = ?
+                UPDATE sessoes
+                SET status_sessao = ?
                 WHERE id_sessao = ?
         """;
         jdbcTemplate.update(sql, sessao.getStatusSessao().name(), sessao.getIdSessao());
-
     }
-
-
 }

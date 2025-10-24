@@ -1,7 +1,10 @@
 package app.controller;
 
+import app.model.Misterio;
 import app.model.Sessao;
+import app.model.dto.SessaoRequestDTO;
 import app.model.dto.SessaoResponseDTO;
+import app.service.MisterioService;
 import app.service.SessaoService;
 import app.service.TurmaService;
 import jakarta.validation.Valid;
@@ -16,6 +19,8 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.net.URI;
+import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequiredArgsConstructor
@@ -23,6 +28,7 @@ import java.net.URI;
 public class SessaoController {
 
     private final SessaoService sessaoService;
+    private final MisterioService misterioService;
 
     /**
      * Endpoint para iniciar uma nova sessao de jogo para uma turma
@@ -31,11 +37,12 @@ public class SessaoController {
      */
 
 @PostMapping("/{idTurma}")
-    public ResponseEntity<SessaoResponseDTO> iniciarSessao(@PathVariable Long idTurma){
+    public ResponseEntity<Sessao> iniciarSessao(@PathVariable Long idTurma, @RequestBody SessaoRequestDTO sessaoRequestDTO){
     //Delega a logica do negocio para a camada Service
-    Sessao sessaoCriada = sessaoService.iniciarNovoJogo(idTurma);
+    List<Misterio> misterioList = misterioService.sortearMisterios(sessaoRequestDTO.n_misterios());
+    Sessao sessaoCriada = sessaoService.iniciarNovoJogo(idTurma, misterioList);
     //converter a entidade de dominio para a DTO de resposta
-    SessaoResponseDTO sessaoResponseDTO = new SessaoResponseDTO(sessaoCriada);
+   // SessaoResponseDTO sessaoResponseDTO = new SessaoResponseDTO(sessaoCriada);
     //Cria o URI para o novo recurso
     URI location = ServletUriComponentsBuilder
             .fromCurrentRequest()
@@ -43,7 +50,8 @@ public class SessaoController {
             .buildAndExpand(sessaoCriada.getIdSessao())
             .toUri();
     //Retorna a resposta HTTP 201 Created
-    return ResponseEntity.created(location).body(sessaoResponseDTO);
+
+    return ResponseEntity.created(location).body(sessaoCriada);
 }
 
     /**
