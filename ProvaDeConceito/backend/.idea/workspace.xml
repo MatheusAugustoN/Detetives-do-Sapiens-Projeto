@@ -4,21 +4,45 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="5ab8e466-73f8-496c-a164-f930680482b7" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/main/resources/static/1/pistas/gato-38924.mp3" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/static/1/pistas/istockphoto-474932352-612x612.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/static/1/respostas/Cat03.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/static/1/respostas/Golde33443.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/static/1/respostas/download.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/static/1/respostas/istockphoto-831791190-612x612.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/static/2/pistas/gato-38924 (1).mp3" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/static/2/pistas/istockphoto-474932352-612x612.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/static/2/respostas/Cat03.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/static/2/respostas/Golde33443.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/static/2/respostas/download.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/static/2/respostas/istockphoto-831791190-612x612.jpg" afterDir="false" />
+    <list default="true" id="5ab8e466-73f8-496c-a164-f930680482b7" name="Changes" comment="feat: novo formato para buscar imagens direto do localhost">
+      <change afterPath="$PROJECT_DIR$/src/main/resources/static/1/respostas/cachorro.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/static/1/respostas/galinha.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/static/1/respostas/gato.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/static/1/respostas/vaca.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/static/2/pistas/audio_cachorro.mp3" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/static/2/pistas/cachorro.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/static/2/respostas/galinha.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/static/2/respostas/gato.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/static/2/respostas/vaca.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/static/3/pistas/audio_vaca.mp3" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/static/3/pistas/copo.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/static/3/respostas/cachorro.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/static/3/respostas/galinha.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/static/3/respostas/gato.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/static/3/respostas/vaca.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/static/4/pistas/audio_trem.mp3" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/static/4/pistas/trilho.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/static/4/respostas/avião.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/static/4/respostas/barco.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/static/4/respostas/carro.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/static/4/respostas/trem.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/static/5/pistas/cachorro.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/static/5/pistas/osso.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/static/5/pistas/silhueta.jpg" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/app/configuration/SecurityConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/app/configuration/SecurityConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/schema.sql" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/schema.sql" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/static/1/pistas/gato-38924.mp3" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/static/1/pistas/audio_gato.mp3" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/static/1/pistas/istockphoto-474932352-612x612.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/static/1/pistas/silhueta_gato.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/static/1/respostas/Cat03.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/static/1/respostas/Golde33443.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/static/1/respostas/download.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/static/1/respostas/istockphoto-831791190-612x612.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/static/2/pistas/gato-38924 (1).mp3" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/static/2/pistas/istockphoto-474932352-612x612.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/static/2/respostas/Cat03.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/static/2/respostas/Golde33443.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/static/2/respostas/download.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/static/2/respostas/istockphoto-831791190-612x612.jpg" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -98,52 +122,57 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Gradle.Build backend.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Download Sources.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.backend [bootRun].executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.backend [build].executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.backend [clean].executor&quot;: &quot;Run&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RequestMappingsPanelOrder0&quot;: &quot;0&quot;,
-    &quot;RequestMappingsPanelOrder1&quot;: &quot;1&quot;,
-    &quot;RequestMappingsPanelWidth0&quot;: &quot;75&quot;,
-    &quot;RequestMappingsPanelWidth1&quot;: &quot;75&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;Spring Boot.DetetivesDoSapiens.executor&quot;: &quot;Run&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;feature/frontend-ajustes&quot;,
-    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/Otávio/IdeaProjects/Equipe-1-ano/ProvaDeConceito/backend&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
-    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
-    &quot;ts.external.directory.path&quot;: &quot;C:\\Program Files\\JetBrains\\IntelliJ IDEA 2025.1.3\\plugins\\javascript-plugin\\jsLanguageServicesImpl\\external&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Gradle.Build backend.executor": "Run",
+    "Gradle.Download Sources.executor": "Run",
+    "Gradle.backend [bootRun].executor": "Run",
+    "Gradle.backend [build].executor": "Run",
+    "Gradle.backend [clean].executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RequestMappingsPanelOrder0": "0",
+    "RequestMappingsPanelOrder1": "1",
+    "RequestMappingsPanelWidth0": "75",
+    "RequestMappingsPanelWidth1": "75",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "Spring Boot.DetetivesDoSapiens.executor": "Run",
+    "git-widget-placeholder": "feature/frontend-ajustes",
+    "junie.onboarding.icon.badge.shown": "true",
+    "last_opened_file_path": "C:/Users/Otávio/IdeaProjects/Equipe-1-ano/ProvaDeConceito/backend/src/main/resources/static/5/pistas",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Project",
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.0",
+    "to.speed.mode.migration.done": "true",
+    "ts.external.directory.path": "C:\\Program Files\\JetBrains\\IntelliJ IDEA 2025.1.3\\plugins\\javascript-plugin\\jsLanguageServicesImpl\\external",
+    "vue.rearranger.settings.migration": "true"
   },
-  &quot;keyToStringList&quot;: {
-    &quot;DatabaseDriversLRU&quot;: [
-      &quot;mysql&quot;
+  "keyToStringList": {
+    "DatabaseDriversLRU": [
+      "mysql"
     ]
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
-      <recent name="C:\Users\Otávio\Desktop\PI\ProvaDeConceito\backend\src\main\resources" />
+      <recent name="C:\Users\Otávio\IdeaProjects\Equipe-1-ano\ProvaDeConceito\backend\src\main\resources\static\5\pistas" />
+      <recent name="C:\Users\Otávio\IdeaProjects\Equipe-1-ano\ProvaDeConceito\backend\src\main\resources\static\2\pistas" />
+      <recent name="C:\Users\Otávio\IdeaProjects\Equipe-1-ano\ProvaDeConceito\backend\src\main\resources\static\4\respostas" />
+      <recent name="C:\Users\Otávio\IdeaProjects\Equipe-1-ano\ProvaDeConceito\backend\src\main\resources\static" />
+      <recent name="C:\Users\Otávio\IdeaProjects\Equipe-1-ano\ProvaDeConceito\backend\src\main\resources\static\4\pistas" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\Otávio\IdeaProjects\Equipe-1-ano\ProvaDeConceito\backend\src\main\resources\static\5\pistas" />
+      <recent name="C:\Users\Otávio\IdeaProjects\Equipe-1-ano\ProvaDeConceito\backend\src\main\resources\static\4\respostas" />
+      <recent name="C:\Users\Otávio\IdeaProjects\Equipe-1-ano\ProvaDeConceito\backend\src\main\resources\static\1\respostas" />
       <recent name="C:\Users\Otávio\IdeaProjects\Equipe-1-ano\ProvaDeConceito\backend\src\main\resources\static\" />
       <recent name="C:\Users\Otávio\Desktop\PI\ProvaDeConceito\backend\src\main\resources" />
-      <recent name="C:\Users\Otávio\Desktop\PI\ProvaDeConceito\backend" />
-      <recent name="C:\Users\Otávio\Desktop\PI\ProvaDeConceito\backend\src" />
     </key>
   </component>
   <component name="RunManager" selected="Gradle.backend [bootRun]">
@@ -251,12 +280,25 @@
       <workItem from="1757970689052" duration="7423000" />
       <workItem from="1761559434762" duration="131000" />
       <workItem from="1761559634398" duration="2036000" />
-      <workItem from="1761569085904" duration="1379000" />
+      <workItem from="1761569085904" duration="6822000" />
     </task>
+    <task id="LOCAL-00001" summary="feat: novo formato para buscar imagens direto do localhost">
+      <option name="closed" value="true" />
+      <created>1761570643769</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1761570643769</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="feat: novo formato para buscar imagens direto do localhost" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: novo formato para buscar imagens direto do localhost" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
