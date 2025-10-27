@@ -21,7 +21,7 @@ const ProfessoraDashboard = () => {
 
         <PillButton
           size="large"
-          onClick={() => console.log("Acompanhar desempenho - não implementado")}
+          onClick={() => navigate(`/professora/acompanhar-desempenho`)}
         >
           ACOMPANHAR DESEMPENHO
         </PillButton>

@@ -5,12 +5,10 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="5ab8e466-73f8-496c-a164-f930680482b7" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/pages/SelecionarTurma.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../.idea/Equipe-1-ano.iml" beforeDir="false" afterPath="$PROJECT_DIR$/../../.idea/Equipe-1-ano.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/App.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/App.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/api/turmas.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/api/turmas.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/hooks/useTurmas.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/hooks/useTurmas.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/pages/Index.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/pages/Index.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/pages/professora/Index.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../frontend/detetives_do_sapiens/src/pages/professora/Index.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -90,42 +88,43 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Gradle.Build backend.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Download Sources.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.backend [bootRun].executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.backend [build].executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.backend [clean].executor&quot;: &quot;Run&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RequestMappingsPanelOrder0&quot;: &quot;0&quot;,
-    &quot;RequestMappingsPanelOrder1&quot;: &quot;1&quot;,
-    &quot;RequestMappingsPanelWidth0&quot;: &quot;75&quot;,
-    &quot;RequestMappingsPanelWidth1&quot;: &quot;75&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;Spring Boot.DetetivesDoSapiens.executor&quot;: &quot;Run&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;develop&quot;,
-    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/Otávio/Desktop/PI/ProvaDeConceito/backend&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
-    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Gradle.Build backend.executor": "Run",
+    "Gradle.Download Sources.executor": "Run",
+    "Gradle.backend [bootRun].executor": "Run",
+    "Gradle.backend [build].executor": "Run",
+    "Gradle.backend [clean].executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RequestMappingsPanelOrder0": "0",
+    "RequestMappingsPanelOrder1": "1",
+    "RequestMappingsPanelWidth0": "75",
+    "RequestMappingsPanelWidth1": "75",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "Spring Boot.DetetivesDoSapiens.executor": "Run",
+    "git-widget-placeholder": "feature/frontend-ajustes",
+    "junie.onboarding.icon.badge.shown": "true",
+    "last_opened_file_path": "C:/Users/Otávio/IdeaProjects/Equipe-1-ano/ProvaDeConceito/backend",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Project",
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.0",
+    "to.speed.mode.migration.done": "true",
+    "ts.external.directory.path": "C:\\Program Files\\JetBrains\\IntelliJ IDEA 2025.1.3\\plugins\\javascript-plugin\\jsLanguageServicesImpl\\external",
+    "vue.rearranger.settings.migration": "true"
   },
-  &quot;keyToStringList&quot;: {
-    &quot;DatabaseDriversLRU&quot;: [
-      &quot;mysql&quot;
+  "keyToStringList": {
+    "DatabaseDriversLRU": [
+      "mysql"
     ]
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\Users\Otávio\Desktop\PI\ProvaDeConceito\backend\src\main\resources" />
@@ -239,6 +238,8 @@
       <workItem from="1757946265656" duration="1959000" />
       <workItem from="1757959726236" duration="123000" />
       <workItem from="1757970689052" duration="7423000" />
+      <workItem from="1761559434762" duration="131000" />
+      <workItem from="1761559634398" duration="2036000" />
     </task>
     <servers />
   </component>
