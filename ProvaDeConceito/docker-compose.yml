@@ -13,6 +13,7 @@ services:
       SPRING_DATASOURCE_USERNAME: ${DB_USER}
       SPRING_DATASOURCE_PASSWORD: ${DB_PASS}
 
+
   frontend:
     build:
       context: ./frontend/detetives_do_sapiens

@@ -4,7 +4,10 @@ import app.model.Professor;
 import app.model.Turma;
 import app.model.dto.TurmaRequestDto;
 import app.model.dto.TurmaResponseDto;
+import app.repository.ProfessorRepository;
+import app.service.JwtService;
 import app.service.TurmaService;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -21,10 +24,15 @@ import java.util.NoSuchElementException;
 public class TurmaController {
 
     private final TurmaService turmaService;
+    private final JwtService jwtService;
+    private final ProfessorRepository professorRepository;
 
     @PostMapping
-    public ResponseEntity<?> cadastrarTurma(@RequestBody @Valid TurmaRequestDto turmaRequestDto) {
-        Professor professorAutenticado = obterProfessorDaSessao();
+    public ResponseEntity<?> cadastrarTurma(
+            @RequestBody @Valid TurmaRequestDto turmaRequestDto,
+            HttpServletRequest request
+    ) {
+        Professor professorAutenticado = obterProfessorDaSessao(request);
         try {
             Turma turmaCriada = turmaService.cadastrarTurma(turmaRequestDto, professorAutenticado);
             return ResponseEntity.status(HttpStatus.CREATED).body(turmaCriada);
@@ -35,8 +43,11 @@ public class TurmaController {
     }
 
     @GetMapping("/professor/{id}/turmas")
-    public ResponseEntity<List<TurmaResponseDto>> listarTurmasDoProfessor(@PathVariable Long id) {
-        Professor professorAutenticado = obterProfessorDaSessao();
+    public ResponseEntity<?> listarTurmasDoProfessor(
+            @PathVariable Long id,
+            HttpServletRequest request
+    ) {
+        Professor professorAutenticado = obterProfessorDaSessao(request);
         try {
             List<TurmaResponseDto> listaTurma = turmaService.listarTurmas(professorAutenticado);
             return ResponseEntity.ok(listaTurma);
@@ -75,8 +86,10 @@ public class TurmaController {
     @PutMapping("/{id}")
     public ResponseEntity<?> modificarTurma(
             @PathVariable Long id,
-            @RequestBody @Valid TurmaRequestDto turmaRequestDto) {
-        Professor professorAutenticado = obterProfessorDaSessao();
+            @RequestBody @Valid TurmaRequestDto turmaRequestDto,
+            HttpServletRequest request
+    )  {
+        Professor professorAutenticado = obterProfessorDaSessao(request);
         try {
             TurmaResponseDto turma = turmaService.modificarTurma(id, turmaRequestDto, professorAutenticado);
             return ResponseEntity.ok(turma);
@@ -87,9 +100,20 @@ public class TurmaController {
 
 
     // Método de simulação para obter o professor autenticado
-    private Professor obterProfessorDaSessao() {
-        Professor professor = new Professor();
-        professor.setId(1L); // Simula um professor já existente no banco com ID 1
-        return professor;
+    private Professor obterProfessorDaSessao(HttpServletRequest request) {
+        try {
+            String authHeader = request.getHeader("Authorization");
+            if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+                throw new RuntimeException("Token JWT ausente ou inválido");
+            }
+
+            String token = authHeader.substring(7); // remove "Bearer "
+            String email = jwtService.extrairUsername(token);
+
+            return professorRepository.findByEmail(email)
+                    .orElseThrow(() -> new RuntimeException("Professor não encontrado"));
+        } catch (Exception e) {
+            throw new RuntimeException("Falha ao autenticar o professor: " + e.getMessage());
+        }
     }
 }
