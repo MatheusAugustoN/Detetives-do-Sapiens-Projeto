@@ -23,7 +23,7 @@ public class ProgressoController {
 
     private final MetricasService metricasService;
 
-    @GetMapping("/{sessaold}/metricas")
+    @GetMapping(value = "/{sessaold}/metricas", produces = "application/json")
     public ResponseEntity<?> getMetricasProgresso(@PathVariable Long sessaold) {
 
         try {

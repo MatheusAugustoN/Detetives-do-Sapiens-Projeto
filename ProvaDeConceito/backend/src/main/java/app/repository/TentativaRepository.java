@@ -21,7 +21,7 @@ public class TentativaRepository {
         Tentativa t = new Tentativa();
         t.setId(rs.getLong("id"));
         t.setProgressoId(rs.getLong("progressoId"));
-        t.setMisterioId(rs.getLong("misteriold"));
+        t.setMisterioId(rs.getLong("misterioId"));
         t.setAlternativaEscolhida(rs.getString("alternativaEscolhida"));
         t.setCorreta(rs.getBoolean("correta"));
         t.setTempoRespostaMs(rs.getLong("tempoRespostaMs"));

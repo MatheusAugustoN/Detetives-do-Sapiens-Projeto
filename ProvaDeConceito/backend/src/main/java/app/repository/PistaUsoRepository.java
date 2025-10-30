@@ -22,7 +22,7 @@ public class PistaUsoRepository {
         PistaUso pu = new PistaUso();
         pu.setId(rs.getLong("id"));
         pu.setProgessoId(rs.getLong("progressoId"));
-        pu.setMisterioId(rs.getLong("misteriold"));
+        pu.setMisterioId(rs.getLong("misterioId"));
         pu.setPistaId(rs.getString("pistaID"));
         pu.setOrdem(rs.getInt("ordem"));
         pu.setDataHora(rs.getTimestamp("dataHora").toLocalDateTime());

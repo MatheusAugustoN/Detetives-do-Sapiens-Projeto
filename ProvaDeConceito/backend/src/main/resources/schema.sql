@@ -77,3 +77,51 @@ CREATE TABLE IF NOT EXISTS sessao_misterios (
   FOREIGN KEY (misterio_id) REFERENCES misterios(id) ON DELETE CASCADE
 );
 
+
+CREATE TABLE IF NOT EXISTS Progresso (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    sessaoID BIGINT NOT NULL,
+    misterioID BIGINT NOT NULL,
+    pontuacaoObtida INT NOT NULL,
+    tempoResolucaoMs BIGINT NOT NULL,
+    resolvido BOOLEAN NOT NULL,
+    CONSTRAINT fk_progresso_sessao FOREIGN KEY (sessaoID)
+    REFERENCES sessoes(id_sessao) ON DELETE CASCADE,
+    CONSTRAINT fk_progresso_misterio FOREIGN KEY (misterioID)
+    REFERENCES misterios(id) ON DELETE CASCADE
+    );
+
+CREATE TABLE IF NOT EXISTS Tentativa (
+     id BIGINT AUTO_INCREMENT PRIMARY KEY,
+     progressoId BIGINT NOT NULL,
+     misterioId BIGINT NOT NULL,
+     alternativaEscolhida VARCHAR(255) NOT NULL,
+    correta BOOLEAN NOT NULL,
+    tempoRespostaMs BIGINT,
+    dataHora DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_tentativa_progresso
+    FOREIGN KEY (progressoId) REFERENCES Progresso(id)
+    ON DELETE CASCADE,
+    CONSTRAINT fk_tentativa_misterio
+    FOREIGN KEY (misterioId) REFERENCES misterios(id)
+    ON DELETE CASCADE
+    );
+
+
+CREATE TABLE IF NOT EXISTS PistaUso (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    progressoId BIGINT NOT NULL,
+    misterioId BIGINT NOT NULL,
+    pistaID VARCHAR(100) NOT NULL,
+    ordem INT NOT NULL,
+    dataHora DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    tipoPista VARCHAR(50) NOT NULL,
+    CONSTRAINT fk_pistauso_progresso
+    FOREIGN KEY (progressoId) REFERENCES Progresso(id)
+    ON DELETE CASCADE,
+    CONSTRAINT fk_pistauso_misterio
+    FOREIGN KEY (misterioId) REFERENCES misterios(id)
+    ON DELETE CASCADE
+    );
+
+
