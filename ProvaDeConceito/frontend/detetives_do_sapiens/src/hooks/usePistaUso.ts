@@ -1,12 +1,8 @@
 import { useMutation } from "@tanstack/react-query";
+import { PistaUsoPayload } from "@/api/pistauso";
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:8080";
 
-interface PistaUsoPayload {
-  sessaoId: number;
-  misterioId: number;
-  pistaId: number;
-}
 
 export function usePistaUso() {
   return useMutation({

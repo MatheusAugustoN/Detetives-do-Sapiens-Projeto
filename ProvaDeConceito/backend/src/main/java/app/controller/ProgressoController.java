@@ -3,14 +3,13 @@ package app.controller;
 
 import app.exception.ResourceNotFoundException;
 import app.model.dto.MetricasProgressoDto;
+import app.model.dto.ProgressoCreateDto;
 import app.service.MetricasService;
+import app.service.ProgressoService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -22,6 +21,18 @@ import java.util.Map;
 public class ProgressoController {
 
     private final MetricasService metricasService;
+    private  final ProgressoService progressoService;
+
+    @PostMapping
+    public ResponseEntity<?> registrarOuAtualizar(@RequestBody ProgressoCreateDto dto) {
+        Long id = progressoService.registrarOuAtualizar(dto);
+        return ResponseEntity.ok(
+                java.util.Map.of(
+                        "status", "ok",
+                        "id", id
+                )
+        );
+    }
 
     @GetMapping(value = "/{sessaold}/metricas", produces = "application/json")
     public ResponseEntity<?> getMetricasProgresso(@PathVariable Long sessaold) {

@@ -1,14 +1,8 @@
 import { useMutation } from "@tanstack/react-query";
+import { TentativaPayload } from "@/api/tentativas";
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:8080";
 
-interface TentativaPayload {
-  sessaoId: number;
-  misterioId: number;
-  respostaId: number;
-  correta: boolean;
-  tempoSegundos: number;
-}
 
 export function useTentativas() {
   return useMutation({

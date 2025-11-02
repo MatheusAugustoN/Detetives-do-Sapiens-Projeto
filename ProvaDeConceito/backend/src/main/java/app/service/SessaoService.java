@@ -6,12 +6,15 @@ import app.model.Misterio;
 import app.model.Sessao;
 import app.model.StatusSessao;
 import app.model.Turma;
+import app.model.dto.MisterioSessaoDTO;
+import app.model.dto.SessaoMisterioResponseDTO;
 import app.repository.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -43,8 +46,8 @@ public class SessaoService {
        */
 
        @Transactional
-       public Sessao iniciarNovoJogo(Long idTurma, List<Misterio> misterios) {
-           // 1. Verificar se a turma existe
+       public SessaoMisterioResponseDTO iniciarNovoJogo(Long idTurma, List<Misterio> misterios) {
+           // 1️⃣ Verifica se a turma existe
            Turma turma;
            try {
                turma = turmaRepository.buscarTurmaEntity(idTurma);
@@ -52,27 +55,34 @@ public class SessaoService {
                throw new ResourceNotFoundException("Turma com id " + idTurma + " não encontrada.");
            }
 
-           // 2. Verificar regra de negócio - deve haver ao menos um mistério no banco
+           // 2️⃣ Regra de negócio - deve haver ao menos um mistério
            if (misterioRepository.count() == 0) {
                throw new BusinessRuleException("Não é possível iniciar o jogo, pois não há mistérios cadastrados.");
            }
 
-           // 3. Criar a nova sessão
+           // 3️⃣ Cria a nova sessão
            Sessao novaSessao = new Sessao(turma);
            Sessao sessaoCriada = sessaoRepository.salvarSessao(novaSessao);
 
-           // 4. Persistir os vínculos sessão ↔ mistérios
+           // 4️⃣ Persiste vínculos e monta lista DTOs
+           List<MisterioSessaoDTO> misterioDTOs = new ArrayList<>();
+
            for (Misterio misterio : misterios) {
-               misterioRepository.adicionarMisterioNaSessao(sessaoCriada.getIdSessao(), misterio.getId());
+               Long sessaoMisterioId = misterioRepository.adicionarMisterioNaSessao(sessaoCriada.getIdSessao(), misterio.getId());
                misterio.setPistas(pistaRepository.retornaPistasVinculadasMisterio(misterio));
                misterio.setRespostas(respostaRepository.alternativasMisterioID(misterio));
+
+               misterioDTOs.add(MisterioSessaoDTO.from(misterio, sessaoMisterioId));
            }
 
-           // 5. Popular a lista de mistérios na sessão (para retorno na API)
-           sessaoCriada.setMisterios(misterios);
-
-           return sessaoCriada;
+           // 5️⃣ Retorna DTO consolidado
+           return new SessaoMisterioResponseDTO(
+                   sessaoCriada.getIdSessao(),
+                   turma.getId(),
+                   misterioDTOs
+           );
        }
+
 
 
     /**

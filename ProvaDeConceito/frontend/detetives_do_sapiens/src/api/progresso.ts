@@ -1,9 +1,10 @@
 import axios from "axios";
 
 export interface ProgressoPayload {
-  sessaoId: number;
-  misterioId: number;
-  percentualConcluido: number;
+  sessaoMisterioId: number;
+  pontuacaoObtida: number;
+  tempoResolucaoMs: number;
+  resolvido: boolean;
 }
 
 export const atualizarProgresso = async (data: ProgressoPayload, token?: string) => {

@@ -79,18 +79,16 @@ CREATE TABLE IF NOT EXISTS sessao_misterios (
 );
 
 
-CREATE TABLE IF NOT EXISTS Progresso (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
-    sessaoID BIGINT NOT NULL,
-    misterioID BIGINT NOT NULL,
-    pontuacaoObtida INT NOT NULL,
-    tempoResolucaoMs BIGINT NOT NULL,
-    resolvido BOOLEAN NOT NULL,
-    CONSTRAINT fk_progresso_sessao FOREIGN KEY (sessaoID)
-    REFERENCES sessoes(id_sessao) ON DELETE CASCADE,
-    CONSTRAINT fk_progresso_misterio FOREIGN KEY (misterioID)
-    REFERENCES misterios(id) ON DELETE CASCADE
-    );
+CREATE TABLE IF NOT EXISTS progresso (
+     id BIGINT AUTO_INCREMENT PRIMARY KEY,
+     sessao_misterio_id BIGINT UNIQUE NOT NULL,
+     pontuacaoObtida INT DEFAULT 0,
+     tempoResolucaoMs BIGINT DEFAULT 0,
+     resolvido BOOLEAN DEFAULT FALSE,
+     FOREIGN KEY (sessao_misterio_id) REFERENCES sessao_misterios(id) ON DELETE CASCADE
+);
+
+
 
 CREATE TABLE IF NOT EXISTS Tentativa (
      id BIGINT AUTO_INCREMENT PRIMARY KEY,
@@ -110,11 +108,11 @@ CREATE TABLE IF NOT EXISTS Tentativa (
 
 
 CREATE TABLE IF NOT EXISTS PistaUso (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
-    progressoId BIGINT NOT NULL,
-    misterioId BIGINT NOT NULL,
-    pistaID VARCHAR(100) NOT NULL,
-    ordem INT NOT NULL,
+                                        id BIGINT AUTO_INCREMENT PRIMARY KEY,
+                                        progressoId BIGINT NOT NULL,
+                                        misterioId BIGINT NOT NULL,
+                                        pistaID VARCHAR(100) NOT NULL,
+    ordem INT,
     dataHora DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     tipoPista VARCHAR(50) NOT NULL,
     CONSTRAINT fk_pistauso_progresso
@@ -151,7 +149,7 @@ SET @m2 := (SELECT id FROM misterios WHERE titulo = 'Quem bagunçou o jardim?');
 INSERT IGNORE INTO pistas (conteudo, tipo, misterio_id) VALUES
   ('CA_ _ORRO', 'TEXTO', @m2),
   ('http://localhost:8080/2/pistas/audio_cachorro.mp3', 'AUDIO', @m2),
-  ('http://localhost:8080/2/pistas/silhueta.png', 'IMAGEM', @m2),
+  ('http://localhost:8080/2/pistas/silhueta.jpg', 'IMAGEM', @m2),
   ('Jardim', 'TEXTO', @m2);
 
 INSERT IGNORE INTO respostas (descricao, ordem, tipo, misterio_id, status) VALUES
@@ -201,8 +199,8 @@ SET @m5 := (SELECT id FROM misterios WHERE titulo = 'Qual o animal?');
 
 INSERT IGNORE INTO pistas (conteudo, tipo, misterio_id) VALUES
   ('AU AU', 'TEXTO', @m5),
-  ('http://localhost:8080/5/pistas/cachorro.png', 'IMAGEM', @m5),
   ('http://localhost:8080/5/pistas/osso.png', 'IMAGEM', @m5),
+  ('http://localhost:8080/5/pistas/silhueta.jpg', 'IMAGEM', @m5),
   ('Animal doméstico', 'TEXTO', @m5);
 
 INSERT IGNORE INTO respostas (descricao, ordem, tipo, misterio_id, status) VALUES

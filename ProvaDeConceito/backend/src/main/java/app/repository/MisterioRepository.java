@@ -5,8 +5,12 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
+import org.springframework.jdbc.support.GeneratedKeyHolder;
+import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
 
+import java.sql.PreparedStatement;
+import java.sql.Statement;
 import java.util.List;
 import java.util.Optional;
 
@@ -97,13 +101,24 @@ public class MisterioRepository {
     /**
      * Vincula um mistério a uma sessão
      */
-    public void adicionarMisterioNaSessao(Long sessaoId, Long misterioId) {
+    public Long adicionarMisterioNaSessao(Long sessaoId, Long misterioId) {
         String sql = """
-            INSERT INTO sessao_misterios (sessao_id, misterio_id)
-            VALUES (?, ?)
-        """;
-        jdbcTemplate.update(sql, sessaoId, misterioId);
+        INSERT INTO sessao_misterios (sessao_id, misterio_id)
+        VALUES (?, ?)
+    """;
+
+        KeyHolder keyHolder = new GeneratedKeyHolder();
+
+        jdbcTemplate.update(con -> {
+            PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
+            ps.setLong(1, sessaoId);
+            ps.setLong(2, misterioId);
+            return ps;
+        }, keyHolder);
+
+        return keyHolder.getKey() != null ? keyHolder.getKey().longValue() : null;
     }
+
 
     /**
      * Remove o vínculo entre mistério e sessão

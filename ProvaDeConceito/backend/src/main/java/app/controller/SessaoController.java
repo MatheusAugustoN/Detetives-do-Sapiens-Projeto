@@ -2,6 +2,7 @@ package app.controller;
 
 import app.model.Misterio;
 import app.model.Sessao;
+import app.model.dto.SessaoMisterioResponseDTO;
 import app.model.dto.SessaoRequestDTO;
 import app.model.dto.SessaoResponseDTO;
 import app.service.MisterioService;
@@ -36,23 +37,22 @@ public class SessaoController {
      * return - ResponseEntity com status 201 Created, um header location e o corpo da resposta formatado pelo SessaoRepository
      */
 
-@PostMapping("/{idTurma}")
-    public ResponseEntity<Sessao> iniciarSessao(@PathVariable Long idTurma, @RequestBody SessaoRequestDTO sessaoRequestDTO){
-    //Delega a logica do negocio para a camada Service
-    List<Misterio> misterioList = misterioService.sortearMisterios(sessaoRequestDTO.n_misterios());
-    Sessao sessaoCriada = sessaoService.iniciarNovoJogo(idTurma, misterioList);
-    //converter a entidade de dominio para a DTO de resposta
-   // SessaoResponseDTO sessaoResponseDTO = new SessaoResponseDTO(sessaoCriada);
-    //Cria o URI para o novo recurso
-    URI location = ServletUriComponentsBuilder
-            .fromCurrentRequest()
-            .path("/{id}")
-            .buildAndExpand(sessaoCriada.getIdSessao())
-            .toUri();
-    //Retorna a resposta HTTP 201 Created
+    @PostMapping("/{idTurma}")
+    public ResponseEntity<SessaoMisterioResponseDTO> iniciarSessao(
+            @PathVariable Long idTurma,
+            @RequestBody SessaoRequestDTO sessaoRequestDTO
+    ) {
+        List<Misterio> misterioList = misterioService.sortearMisterios(sessaoRequestDTO.n_misterios());
+        SessaoMisterioResponseDTO sessaoResponse = sessaoService.iniciarNovoJogo(idTurma, misterioList);
 
-    return ResponseEntity.created(location).body(sessaoCriada);
-}
+        URI location = ServletUriComponentsBuilder
+                .fromCurrentRequest()
+                .path("/{id}")
+                .buildAndExpand(sessaoResponse.idSessao())
+                .toUri();
+
+        return ResponseEntity.created(location).body(sessaoResponse);
+    }
 
     /**
      * endpoint para finalizar (deletar) uma sessao de jogo existente

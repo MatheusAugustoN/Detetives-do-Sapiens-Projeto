@@ -4,6 +4,8 @@ export interface PistaUsoPayload {
   sessaoId: number;
   misterioId: number;
   pistaId: number;
+  tipoPista: string;
+  ordem: number;
 }
 
 export const registrarPistaUso = async (data: PistaUsoPayload, token?: string) => {
