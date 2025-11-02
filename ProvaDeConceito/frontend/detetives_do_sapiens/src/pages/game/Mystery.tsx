@@ -75,6 +75,13 @@ const Mystery = () => {
     setInicioTentativa(Date.now());
     setRemovedAnswers([]);
     setCurrentClueIndex(0);
+
+    progressoMutation.mutate({
+    sessaoMisterioId: misterio.sessaoMisterioId,
+    pontuacaoObtida: 0,
+    tempoResolucaoMs: 0,
+    resolvido: false,
+  });
   }, [misterioIndex]);
 
   // === Reprodução de áudio e registro de pista ===
@@ -90,8 +97,7 @@ const Mystery = () => {
 
     if (pistaId) {
       pistaMutation.mutate({
-        sessaoId: sessao.idSessao,
-        misterioId: misterio.idMisterio,
+        sessaoMisterioId: misterio.sessaoMisterioId,
         pistaId,
         tipoPista: "AUDIO",
         ordem: currentClueIndex + 1,
@@ -143,8 +149,7 @@ const Mystery = () => {
       if (currentClueIndex < pistas.length - 1) {
         const novaPista = pistas[currentClueIndex + 1];
         pistaMutation.mutate({
-          sessaoId: sessao.idSessao,
-          misterioId: misterio.idMisterio,
+          sessaoMisterioId: misterio.sessaoMisterioId,
           pistaId: novaPista.id,
           tipoPista: novaPista.tipo,
           ordem: currentClueIndex + 2,
@@ -179,8 +184,7 @@ const Mystery = () => {
   const renderPista = (pista: Pista) => {
     const registrar = () =>
       pistaMutation.mutate({
-        sessaoId: sessao.idSessao,
-        misterioId: misterio.idMisterio,
+        sessaoMisterioId: misterio.sessaoMisterioId,
         pistaId: pista.id,
         tipoPista: pista.tipo,
         ordem: currentClueIndex + 1,

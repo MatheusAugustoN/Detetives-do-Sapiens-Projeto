@@ -50,10 +50,10 @@ public class MetricasService {
                 throw new ResourceNotFoundException("Nenhum progresso encontrado para a sessão " + sessaoId);
             }
 
-            // 2️⃣ Coleta IDs de progresso e de relação sessao_misterio
+            // 2️⃣ Coleta IDs de progresso
             List<Long> progressoIds = progressos.stream().map(Progresso::getId).collect(Collectors.toList());
 
-            // 3️⃣ Busca dados auxiliares
+            // 3️⃣ Busca tentativas e usos de pista
             List<Tentativa> todasTentativas = tentativaRepository.buscarListaProgressoID(progressoIds);
             List<PistaUso> todasPistasUsadas = pistaUsoRepository.buscarListaProgressoID(progressoIds);
 
@@ -62,7 +62,7 @@ public class MetricasService {
                     todasTentativas.stream().collect(Collectors.groupingBy(Tentativa::getProgressoId));
 
             Map<Long, List<PistaUso>> pistasPorProgresso =
-                    todasPistasUsadas.stream().collect(Collectors.groupingBy(PistaUso::getProgessoId));
+                    todasPistasUsadas.stream().collect(Collectors.groupingBy(PistaUso::getProgressoId));
 
             List<MisterioResumoDto> resumos = new ArrayList<>();
 
@@ -77,7 +77,7 @@ public class MetricasService {
                 double estrelas = calcularEstrelas(pistasUsadas);
                 String medalha = gerarMedalha(p, tentativasDoMisterio, pistasDoMisterio);
 
-                // Aqui precisamos buscar o mistério correspondente à relação sessao_misterios
+                // Busca o mistério correspondente à relação sessao_misterios
                 Long misterioId = progressoRepository.buscarMisterioIdPorSessaoMisterio(p.getSessaoMisterioId());
 
                 resumos.add(new MisterioResumoDto(
@@ -134,6 +134,4 @@ public class MetricasService {
                 .sum();
         return totalSegundos * 1000;
     }
-
-
 }

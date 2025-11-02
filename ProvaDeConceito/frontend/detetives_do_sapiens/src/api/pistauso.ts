@@ -1,8 +1,7 @@
 import axios from "axios";
 
 export interface PistaUsoPayload {
-  sessaoId: number;
-  misterioId: number;
+  sessaoMisterioId: number; // 🔹 agora usamos o ID da relação
   pistaId: number;
   tipoPista: string;
   ordem: number;

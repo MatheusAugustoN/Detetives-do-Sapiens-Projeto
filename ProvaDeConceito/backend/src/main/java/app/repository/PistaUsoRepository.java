@@ -21,52 +21,41 @@ import java.util.List;
 @RequiredArgsConstructor
 public class PistaUsoRepository {
 
-    // já existia
     private final NamedParameterJdbcTemplate jdbcTemplate;
-
-    // 🔹 novo para insert
     private final JdbcTemplate plainJdbc;
 
     private static final RowMapper<PistaUso> PISTA_USO_ROW_MAPPER = (rs, rowNum) -> {
         PistaUso pu = new PistaUso();
         pu.setId(rs.getLong("id"));
-        pu.setProgessoId(rs.getLong("progressoId"));
-        pu.setMisterioId(rs.getLong("misterioId"));
-        pu.setPistaId(rs.getString("pistaID"));
+        pu.setProgressoId(rs.getLong("progresso_id"));
+        pu.setSessaoMisterioId(rs.getLong("sessao_misterio_id"));
+        pu.setPistaId(rs.getLong("pista_id"));
         pu.setOrdem(rs.getInt("ordem"));
-        pu.setDataHora(rs.getTimestamp("dataHora").toLocalDateTime());
-        pu.setTipoPista(rs.getString("tipoPista"));
+        pu.setDataHora(rs.getTimestamp("data_hora").toLocalDateTime());
+        pu.setTipoPista(rs.getString("tipo_pista"));
         return pu;
     };
 
-    /**
-     * ✅ novo
-     * Insere um registro de uso de pista.
-     */
     public Long inserirPistaUso(Long progressoId,
-                                Long misterioId,
+                                Long sessaoMisterioId,
                                 Long pistaId,
                                 Integer ordem,
                                 String tipoPista) {
 
         final String sql = """
-                INSERT INTO PistaUso
-                    (progressoId, misterioId, pistaID, ordem, dataHora, tipoPista)
-                VALUES (?, ?, ?, ?, ?, ?)
-                """;
+            INSERT INTO pistauso 
+                (progresso_id, sessao_misterio_id, pista_id, ordem, data_hora, tipo_pista)
+            VALUES (?, ?, ?, ?, ?, ?)
+        """;
 
         KeyHolder kh = new GeneratedKeyHolder();
 
         plainJdbc.update(con -> {
             PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
-            ps.setLong(1, progressoId);
-            ps.setLong(2, misterioId);
-            ps.setString(3, pistaId != null ? pistaId.toString() : null);
-            if (ordem != null) {
-                ps.setInt(4, ordem);
-            } else {
-                ps.setNull(4, java.sql.Types.INTEGER);
-            }
+            ps.setObject(1, progressoId);
+            ps.setObject(2, sessaoMisterioId);
+            ps.setObject(3, pistaId);
+            ps.setObject(4, ordem);
             ps.setTimestamp(5, Timestamp.valueOf(LocalDateTime.now()));
             ps.setString(6, tipoPista);
             return ps;
@@ -75,17 +64,14 @@ public class PistaUsoRepository {
         return kh.getKey() != null ? kh.getKey().longValue() : null;
     }
 
-    /**
-     * já existia
-     */
     public List<PistaUso> buscarListaProgressoID(List<Long> progressoIDs) {
         if (progressoIDs == null || progressoIDs.isEmpty()) {
             return Collections.emptyList();
         }
 
         final String sql = """
-            SELECT * FROM PistaUso
-            WHERE progressoId IN (:ids)
+            SELECT * FROM pistauso
+            WHERE progresso_id IN (:ids)
         """;
 
         MapSqlParameterSource parameters = new MapSqlParameterSource();
