@@ -9,8 +9,8 @@
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,
     "isolatedModules": true,
+    "noEmit": true,                       // ✅ adicionado
     "moduleDetection": "force",
-    "noEmit": true,
 
     /* Linting */
     "strict": true,

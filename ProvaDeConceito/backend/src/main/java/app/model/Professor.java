@@ -2,11 +2,6 @@ package app.model;
 
 import jakarta.persistence.*;
 
-/**
- * Classe Professor - Entity
- * Responsável por guardar as informações referentes ao Professor
- * Entidade JPA para persistência no banco de dados
- */
 @Entity
 @Table(name = "professores")
 public class Professor {
@@ -15,67 +10,33 @@ public class Professor {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(nullable = false)
+    private String nome;
+
     @Column(nullable = false, unique = true)
     private String email;
 
     @Column(nullable = false)
     private String hashSenha;
 
-    // Construtor padrão (obrigatório para JPA)
-    public Professor() {
-    }
+    public Professor() {}
 
-    // Construtor com parâmetros
-    public Professor(String email, String hashSenha) {
+    public Professor(String nome, String email, String hashSenha) {
+        this.nome = nome;
         this.email = email;
         this.hashSenha = hashSenha;
     }
 
-    // Método específico conforme documentação
-    public String getEmail() {
-        return this.email;
-    }
+    // Getters e Setters
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
 
-    // Getters e Setters completos
-    public Long getId() {
-        return id;
-    }
+    public String getNome() { return nome; }
+    public void setNome(String nome) { this.nome = nome; }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
 
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public String getHashSenha() {
-        return this.hashSenha;
-    }
-
-    public void setHashSenha(String hashSenha) {
-        this.hashSenha = hashSenha;
-    }
-
-    // Métodos toString, equals e hashCode (boas práticas JPA)
-    @Override
-    public String toString() {
-        return "Professor{" +
-                "id=" + id +
-                ", email='" + email + '\'' +
-                '}';
-    }
-
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof Professor)) return false;
-        Professor professor = (Professor) o;
-        return id != null && id.equals(professor.id);
-    }
-
-    @Override
-    public int hashCode() {
-        return getClass().hashCode();
-    }
+    public String getHashSenha() { return hashSenha; }
+    public void setHashSenha(String hashSenha) { this.hashSenha = hashSenha; }
 }
