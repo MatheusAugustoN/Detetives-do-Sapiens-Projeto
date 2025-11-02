@@ -1,8 +1,12 @@
 package app.model.dto;
 
-import java.util.List;
+import lombok.AllArgsConstructor;
+import lombok.Data;
 
-public record MetricasProgressoDto(
-        int totalMisterioResolvidos,
-        List<MisterioResumoDto> progressoDetalhado
-) {}
+@Data
+@AllArgsConstructor
+public class MetricasProgressoDto {
+    private long totalResolvidos;
+    private double mediaEstrelas;
+    private double mediaTentativas;
+}

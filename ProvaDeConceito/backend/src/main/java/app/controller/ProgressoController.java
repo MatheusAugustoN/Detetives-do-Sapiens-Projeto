@@ -34,7 +34,7 @@ public class ProgressoController {
         );
     }
 
-    @GetMapping(value = "/{sessaold}/metricas", produces = "application/json")
+    /*@GetMapping(value = "/{sessaold}/metricas", produces = "application/json")
     public ResponseEntity<?> getMetricasProgresso(@PathVariable Long sessaold) {
 
         try {
@@ -62,5 +62,5 @@ public class ProgressoController {
 
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(errorResponse);
         }
-    }
+    }*/
 }

@@ -1,30 +1,59 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { DesempenhoHeader } from "@/components/DesempenhoHeader";
 import { TurmaCard } from "@/components/TurmaCard";
 import { PillButton } from "@/components/PillButton";
 import { TurmaDetalheModal } from "@/components/TurmaDetalheModal";
-import { DesempenhoTurma, MOCK_DESEMPENHO_TURMA } from "@/api/desempenho";
-
-const MOCK_TURMAS: DesempenhoTurma[] = [
-  { id: 1, nome: "Turma 201", indice: 100, estrelas: 4.5, tentativas: 1.2 },
-  { id: 2, nome: "Turma 202", indice: 99, estrelas: 4.4, tentativas: 1.3 },
-  { id: 3, nome: "Turma 203", indice: 95, estrelas: 4.3, tentativas: 1.4 },
-  { id: 4, nome: "Turma 204", indice: 87, estrelas: 4.0, tentativas: 2.2 },
-  { id: 5, nome: "Turma 205", indice: 83, estrelas: 4.0, tentativas: 2.3 },
-  { id: 6, nome: "Turma 206", indice: 81, estrelas: 3.9, tentativas: 2.2 },
-  { id: 7, nome: "Turma 207", indice: 81, estrelas: 3.9, tentativas: 2.2 },
-  { id: 8, nome: "Turma 208", indice: 80, estrelas: 3.8, tentativas: 2.2 },
-];
+import { getDesempenhoTurmas, DesempenhoTurma } from "@/api/desempenho";
+import { useAuth } from "@/contexts/AuthContext";
 
 const AcompanharDesempenho = () => {
   const [ordem, setOrdem] = useState<"melhor" | "pior">("melhor");
+  const [turmas, setTurmas] = useState<DesempenhoTurma[]>([]);
   const [turmaSelecionada, setTurmaSelecionada] = useState<DesempenhoTurma | null>(null);
+  const [carregando, setCarregando] = useState(true);
+
+  const { user } = useAuth();
   const navigate = useNavigate();
 
-  const turmasOrdenadas = [...MOCK_TURMAS].sort((a, b) =>
-    ordem === "melhor" ? b.indice - a.indice : a.indice - b.indice
+  useEffect(() => {
+    const carregarTurmas = async () => {
+      try {
+        setCarregando(true);
+        const dados = await getDesempenhoTurmas(user.id);
+
+        // 💡 Calcula o índice no frontend (ponderando pontuação e taxa de resolução)
+        const turmasComIndice = dados.map((t) => ({
+          ...t,
+          indiceDesempenho: Math.round(
+            (t.mediaPontuacao * 20) + ((t.totalResolvidos / Math.max(t.totalMisterios, 1)) * 50)
+          ),
+        }));
+
+        setTurmas(turmasComIndice);
+      } catch (error) {
+        console.error("Erro ao buscar desempenho das turmas:", error);
+      } finally {
+        setCarregando(false);
+      }
+    };
+
+    if (user?.id) carregarTurmas();
+  }, [user]);
+
+  const turmasOrdenadas = [...turmas].sort((a, b) =>
+    ordem === "melhor"
+      ? b.indiceDesempenho - a.indiceDesempenho
+      : a.indiceDesempenho - b.indiceDesempenho
   );
+
+  if (carregando) {
+    return (
+      <div className="h-screen flex items-center justify-center text-xl font-bold text-gray-700">
+        Carregando desempenho das turmas...
+      </div>
+    );
+  }
 
   return (
     <div
@@ -36,8 +65,15 @@ const AcompanharDesempenho = () => {
 
         <div className="grid grid-cols-5 gap-4 justify-items-center">
           {turmasOrdenadas.map((turma, idx) => (
-            <div key={turma.id} onClick={() => setTurmaSelecionada(turma)} className="cursor-pointer">
-              <TurmaCard turma={turma} posicao={idx + 1} />
+            <div
+              key={turma.turmaId}
+              onClick={() => setTurmaSelecionada(turma)}
+              className="cursor-pointer"
+            >
+              <TurmaCard
+                turma={turma}
+                posicao={idx + 1}
+              />
             </div>
           ))}
         </div>
@@ -70,8 +106,8 @@ const AcompanharDesempenho = () => {
       {turmaSelecionada && (
         <TurmaDetalheModal
           open={!!turmaSelecionada}
-          turmaNome={turmaSelecionada.nome}
-          dados={MOCK_DESEMPENHO_TURMA}
+          turmaNome={turmaSelecionada.nomeTurma}
+          dados={turmaSelecionada}
           onClose={() => setTurmaSelecionada(null)}
         />
       )}
