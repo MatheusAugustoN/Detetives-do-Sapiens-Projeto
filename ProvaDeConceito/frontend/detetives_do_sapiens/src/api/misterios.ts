@@ -32,6 +32,7 @@ export interface Misterio {
     titulo: string;
     pistas: Pista[];
     respostas: Resposta[];
+     sessaoMisterioId: number;
 }
 
 
