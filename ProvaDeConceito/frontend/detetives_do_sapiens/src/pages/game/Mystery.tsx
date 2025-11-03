@@ -76,13 +76,29 @@ const Mystery = () => {
     setRemovedAnswers([]);
     setCurrentClueIndex(0);
 
-    progressoMutation.mutate({
-    sessaoMisterioId: misterio.sessaoMisterioId,
-    pontuacaoObtida: 0,
-    tempoResolucaoMs: 0,
-    resolvido: false,
-  });
+    progressoMutation.mutate(
+      {
+        sessaoMisterioId: misterio.sessaoMisterioId,
+        pontuacaoObtida: 0,
+        tempoResolucaoMs: 0,
+        resolvido: false,
+      },
+      {
+        onSuccess: (progressoCriado) => {
+          const primeiraPista = misterio.pistas[0];
+          if (primeiraPista) {
+            pistaMutation.mutate({
+              sessaoMisterioId: misterio.sessaoMisterioId,
+              pistaId: primeiraPista.id,
+              tipoPista: primeiraPista.tipo,
+              ordem: 1,
+            });
+          }
+        },
+      }
+    );
   }, [misterioIndex]);
+
 
   // === Reprodução de áudio e registro de pista ===
   const handlePlayAudio = (url: string, pistaId?: number) => {

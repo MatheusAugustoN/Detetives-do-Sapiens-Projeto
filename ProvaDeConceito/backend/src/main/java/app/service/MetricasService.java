@@ -48,4 +48,19 @@ public class MetricasService {
         return metricaRepository.calcularMetricasProfessor(professorId);
     }
 
+    public Map<String, Object> gerarGraficosPorTurma(Long turmaId) {
+        Map<String, Object> resposta = new HashMap<>();
+
+        // 1️⃣ Agrupa por tipo de pista e número de estrelas
+        List<Map<String, Object>> estrelasPorPista = metricaRepository.buscarDistribuicaoEstrelasPorTipoPista(turmaId);
+        resposta.put("distribuicaoEstrelas", estrelasPorPista);
+
+        // 2️⃣ Tempo médio de resolução por tipo de pista
+        List<Map<String, Object>> tempoPorPista = metricaRepository.buscarTempoMedioPorTipoPista(turmaId);
+        resposta.put("tempoPorPista", tempoPorPista);
+
+        return resposta;
+    }
+
+
 }

@@ -86,4 +86,52 @@ public class MetricaRepository {
         long totalTentativas = tentativas.size();
         return progressoIds.isEmpty() ? 0 : (double) totalTentativas / progressoIds.size();
     }
+
+    public List<Map<String, Object>> buscarDistribuicaoEstrelasPorTipoPista(Long turmaId) {
+        String sql = """
+            SELECT
+              pu.tipo_pista,
+              CASE
+                WHEN p.pontuacaoObtida = 5 THEN 5
+                WHEN p.pontuacaoObtida = 4 THEN 4
+                WHEN p.pontuacaoObtida = 3 THEN 3
+                WHEN p.pontuacaoObtida = 2 THEN 2
+                ELSE 1
+              END AS estrelas,
+              COUNT(*) AS total
+            FROM pistauso pu
+            INNER JOIN progresso p
+              ON pu.progresso_id = p.id
+            INNER JOIN sessao_misterios sm
+              ON p.sessao_misterio_id = sm.id
+            INNER JOIN sessoes s
+              ON sm.sessao_id = s.id_sessao
+            WHERE s.turma_id = ?
+            GROUP BY pu.tipo_pista, estrelas
+            ORDER BY pu.tipo_pista, estrelas DESC;
+            
+        """;
+
+        return jdbcTemplate.queryForList(sql, turmaId);
+    }
+
+    /**
+     * 🔹 Tempo médio de resolução por tipo de pista (para gráfico de barras)
+     */
+    public List<Map<String, Object>> buscarTempoMedioPorTipoPista(Long turmaId) {
+        String sql = """
+            SELECT
+              pu.tipo_pista,
+              ROUND(AVG(p.tempoResolucaoMs)/1000, 2) AS tempoMedioSegundos
+            FROM pistauso pu
+            JOIN progresso p            ON pu.progresso_id = p.id
+            JOIN sessao_misterios sm    ON p.sessao_misterio_id = sm.id
+            JOIN sessoes s              ON sm.sessao_id = s.id_sessao
+            WHERE s.turma_id = ?
+            GROUP BY pu.tipo_pista
+            ORDER BY tempoMedioSegundos DESC;
+        """;
+
+        return jdbcTemplate.queryForList(sql, turmaId);
+    }
 }

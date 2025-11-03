@@ -40,4 +40,11 @@ public class MetricaController {
     public ResponseEntity<List<Map<String, Object>>> getMetricasTurmasProfessor(@PathVariable Long professorId) {
         return ResponseEntity.ok(metricaService.calcularMetricasPorProfessor(professorId));
     }
+
+    @GetMapping("/turma/{turmaId}/graficos")
+    public ResponseEntity<Map<String, Object>> getGraficosPorTurma(@PathVariable Long turmaId) {
+        Map<String, Object> graficos = metricaService.gerarGraficosPorTurma(turmaId);
+        return ResponseEntity.ok(graficos);
+    }
+
 }
