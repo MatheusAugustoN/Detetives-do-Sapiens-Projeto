@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { PillButton } from "@/components/PillButton";
@@ -8,6 +8,7 @@ import {
   useCreateTurma,
   useUpdateTurma,
 } from "@/hooks/useTurmas";
+import { useQueryClient } from "@tanstack/react-query";
 
 type Draft = { nome: string; ano: string; turno: "MANHA" | "TARDE" | "NOITE" | "" };
 
@@ -163,16 +164,34 @@ const EditModal = ({
       </div>
     </div>
   );
-
 const TurmasList = () => {
   const navigate = useNavigate();
-  const { user } = useAuth();
+  const { user, isAuthenticated } = useAuth();
+  const professorId = user?.id 
 
-  const professorId = user?.id ?? 0;
-  const { data: turmas, isLoading, error } = useListTurmas(professorId);
+  const queryClient = useQueryClient();
+  const {
+    data: turmas,
+    isLoading,
+    error,
+    refetch, 
+  } = useListTurmas();
   const deleteMutation = useDeleteTurma(professorId);
   const createMutation = useCreateTurma(professorId);
   const updateMutation = useUpdateTurma(professorId);
+
+  useEffect(() => {
+    if (createMutation.isSuccess || updateMutation.isSuccess || deleteMutation.isSuccess) {
+      queryClient.invalidateQueries({ queryKey: ["turmas"] });
+      refetch();
+    }
+  }, [
+    createMutation.isSuccess,
+    updateMutation.isSuccess,
+    deleteMutation.isSuccess,
+    queryClient,
+    refetch,
+  ]);
 
   const [showCreate, setShowCreate] = useState(false);
   const [showEdit, setShowEdit] = useState(false);

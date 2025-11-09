@@ -18,17 +18,18 @@ export type { Turma };
 // ====================================================
 // GET /turma/professor/:id/turmas
 // ====================================================
-export function useListTurmas(professorId: number) {
-  const { token } = useAuth() ?? {}; // ✅ fallback seguro
+export function useListTurmas() {
+  const { token } = useAuth() ?? {};
 
   return useQuery({
-    queryKey: ["turmas", professorId],
-    queryFn: () => listTurmas(professorId, token ?? undefined),
-    enabled: !!token && Number.isFinite(professorId) && professorId > 0,
+    queryKey: ["turmas"],
+    queryFn: () => listTurmas(token ?? undefined),
+    enabled: !!token,
     retry: 0,
     refetchOnWindowFocus: false,
   });
 }
+
 
 // ====================================================
 // GET /turma

@@ -1,5 +1,6 @@
 package app.service;
 
+import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.security.Keys;
@@ -29,6 +30,7 @@ public class JwtService {
         System.out.printf("[INFO] JWT inicializado com %d bits.%n", keyBytes.length * 8);
     }
 
+    // ✅ Gera token com subject = email
     public String gerarToken(String email) {
         return Jwts.builder()
                 .setSubject(email)
@@ -38,15 +40,18 @@ public class JwtService {
                 .compact();
     }
 
+    // ✅ Valida token e retorna o e-mail (subject)
     public String validarToken(String token) {
-        return Jwts.parserBuilder()
-                .setSigningKey(secretKey)
+        Claims claims = Jwts.parserBuilder()
+                .setSigningKey(secretKey) // <--- Aqui estava o erro
                 .build()
                 .parseClaimsJws(token)
-                .getBody()
-                .getSubject();
+                .getBody();
+
+        return claims.getSubject();
     }
 
+    // ✅ Método auxiliar (opcional)
     public String extrairUsername(String token) {
         return validarToken(token);
     }

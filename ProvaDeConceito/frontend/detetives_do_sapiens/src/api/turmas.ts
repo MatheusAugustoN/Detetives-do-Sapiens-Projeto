@@ -28,15 +28,22 @@ function authHeaders(token?: string) {
   };
 }
 
-// GET /turma/professor/{id}/turmas
-export async function listTurmas(professorId: number, token?: string): Promise<Turma[]> {
-  const res = await fetch(`${API_BASE}/turma/professor/${professorId}/turmas`, {
+// src/api/turmas.ts
+export async function listTurmas(token?: string): Promise<Turma[]> {
+  const res = await fetch(`${API_BASE}/turma/professor/turmas`, {
     method: "GET",
     headers: authHeaders(token),
   });
-  if (!res.ok) throw new Error("Falha ao carregar turmas");
+
+  if (!res.ok) {
+    const msg = await res.text();
+    throw new Error(msg || "Falha ao carregar turmas");
+  }
+
   return res.json();
 }
+
+
 
 // GET /turma
 export async function listAllTurmas(token?: string): Promise<Turma[]> {

@@ -22,7 +22,7 @@ const CadastrarTurma = () => {
   const navigate = useNavigate();
   const { user } = useAuth(); // ✅ token já é usado dentro do hook, não precisa aqui
 
-  const professorId = user?.id ?? 0;
+  const professorId = user?.id;
   const createTurmaMutation = useCreateTurma(professorId); // ✅ agora só 1 argumento
 
   const [formData, setFormData] = useState<FormData>({

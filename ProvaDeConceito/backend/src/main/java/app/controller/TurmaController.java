@@ -10,6 +10,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -23,8 +24,11 @@ public class TurmaController {
     private final TurmaService turmaService;
 
     @PostMapping
-    public ResponseEntity<?> cadastrarTurma(@RequestBody @Valid TurmaRequestDto turmaRequestDto) {
-        Professor professorAutenticado = obterProfessorDaSessao();
+    public ResponseEntity<?> cadastrarTurma(@AuthenticationPrincipal Professor professorAutenticado,@RequestBody @Valid TurmaRequestDto turmaRequestDto) {
+        if (professorAutenticado == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
+
         try {
             Turma turmaCriada = turmaService.cadastrarTurma(turmaRequestDto, professorAutenticado);
             return ResponseEntity.status(HttpStatus.CREATED).body(turmaCriada);
@@ -34,16 +38,17 @@ public class TurmaController {
         }
     }
 
-    @GetMapping("/professor/{id}/turmas")
-    public ResponseEntity<List<TurmaResponseDto>> listarTurmasDoProfessor(@PathVariable Long id) {
-        Professor professorAutenticado = obterProfessorDaSessao();
-        try {
-            List<TurmaResponseDto> listaTurma = turmaService.listarTurmas(professorAutenticado);
-            return ResponseEntity.ok(listaTurma);
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.badRequest().build();
+    @GetMapping("/professor/turmas")
+    public ResponseEntity<List<TurmaResponseDto>> listarTurmasDoProfessor(@AuthenticationPrincipal Professor professorAutenticado) {
+        if (professorAutenticado == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
+
+        List<TurmaResponseDto> listaTurma = turmaService.listarTurmas(professorAutenticado);
+        return ResponseEntity.ok(listaTurma);
     }
+
+
 
     @GetMapping
     public ResponseEntity<List<TurmaResponseDto>> listarTurmas() {
@@ -58,7 +63,10 @@ public class TurmaController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<?> deletarTurma(@PathVariable Long id) {
+    public ResponseEntity<?> deletarTurma(@AuthenticationPrincipal Professor professorAutenticado, @PathVariable Long id) {
+        if (professorAutenticado == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
         try {
             turmaService.deletarTurma(id);
             return ResponseEntity.noContent().build(); // 204
@@ -74,9 +82,13 @@ public class TurmaController {
 
     @PutMapping("/{id}")
     public ResponseEntity<?> modificarTurma(
+            @AuthenticationPrincipal Professor professorAutenticado,
             @PathVariable Long id,
             @RequestBody @Valid TurmaRequestDto turmaRequestDto) {
-        Professor professorAutenticado = obterProfessorDaSessao();
+
+        if (professorAutenticado == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
         try {
             TurmaResponseDto turma = turmaService.modificarTurma(id, turmaRequestDto, professorAutenticado);
             return ResponseEntity.ok(turma);
@@ -85,11 +97,4 @@ public class TurmaController {
         }
     }
 
-
-    // Método de simulação para obter o professor autenticado
-    private Professor obterProfessorDaSessao() {
-        Professor professor = new Professor();
-        professor.setId(1L); // Simula um professor já existente no banco com ID 1
-        return professor;
-    }
 }
