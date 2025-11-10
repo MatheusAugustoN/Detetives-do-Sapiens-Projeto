@@ -2,22 +2,17 @@ import { FormEvent, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { PillButton } from "@/components/PillButton.tsx";
-
-const API_BASE =
-  (import.meta.env.VITE_API_URL as string)?.replace(/\/+$/, "") ||
-  "http://localhost:8080";
+import { API_BASE } from "@/api/client";
 
 export default function Login() {
   const { login, isAuthenticated, user, logout } = useAuth();
   const navigate = useNavigate();
 
-  // --- Campos de login ---
   const [email, setEmail] = useState(user?.email || "");
   const [password, setPassword] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [err, setErr] = useState<string | null>(null);
 
-  // --- Campos de cadastro ---
   const [showCadastro, setShowCadastro] = useState(false);
   const [cadastroNome, setCadastroNome] = useState("");
   const [cadastroEmail, setCadastroEmail] = useState("");
@@ -25,7 +20,6 @@ export default function Login() {
   const [cadastroConfirmar, setCadastroConfirmar] = useState("");
   const [cadastroMsg, setCadastroMsg] = useState<string | null>(null);
 
-  // --- Login ---
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
     setErr(null);
@@ -40,7 +34,6 @@ export default function Login() {
     }
   }
 
-  // --- Cadastro ---
   async function cadastrarProfessor() {
     if (!cadastroNome.trim() || !cadastroEmail.trim() || !cadastroSenha.trim()) {
       setCadastroMsg("Todos os campos são obrigatórios.");
@@ -90,7 +83,6 @@ export default function Login() {
       style={{ backgroundImage: "url('/assets/background_image.png')" }}
     >
       <div className="w-full max-w-md rounded-3xl border-2 border-content-border bg-content-bg p-8 relative">
-        {/* Título */}
         <div className="mb-6 text-center">
           <div className="bg-pill-yellow text-pill-text border-2 border-pill-border rounded-full px-6 py-3 font-extrabold shadow-[2px_4px_0px_rgba(0,0,0,0.35)] inline-block">
             LOGIN DA PROFESSORA
@@ -103,7 +95,6 @@ export default function Login() {
           </div>
         )}
 
-        {/* Formulário de login */}
         <form onSubmit={onSubmit} className="space-y-4">
           <div>
             <label className="block text-pill-text font-bold mb-2">E-MAIL</label>
@@ -148,7 +139,6 @@ export default function Login() {
               )}
             </div>
 
-            {/* Botão para abrir popup */}
             {!isAuthenticated && (
               <button
                 type="button"
@@ -161,7 +151,6 @@ export default function Login() {
           </div>
         </form>
 
-        {/* Botões após login */}
         {isAuthenticated && (
           <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
             <PillButton onClick={() => navigate("/professora")}>IR AO PAINEL</PillButton>
@@ -172,7 +161,6 @@ export default function Login() {
         )}
       </div>
 
-      {/* Popup de cadastro */}
       {showCadastro && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
           <div className="bg-white border-4 border-black rounded-3xl p-8 w-[380px] text-center shadow-[6px_6px_0_rgba(0,0,0,0.5)]">

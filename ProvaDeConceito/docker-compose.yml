@@ -18,7 +18,7 @@ services:
       context: ./frontend/detetives_do_sapiens
       dockerfile: Dockerfile
       args:
-        VITE_API_URL: http://localhost:8080   # 👈 usar localhost (visão do navegador)
+        VITE_API_URL: http://localhost:8080 
     ports:
       - "5173:80"
     depends_on:

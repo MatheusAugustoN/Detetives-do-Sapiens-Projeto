@@ -1,4 +1,5 @@
 import axios from "axios";
+import { API_BASE } from '@/config/api';
 
 export interface DesempenhoTurma {
   turmaId: number;
@@ -14,7 +15,7 @@ export const getDesempenhoTurmas = async (
   professorId: number
 ): Promise<DesempenhoTurma[]> => {
   const res = await axios.get(
-    `http://localhost:8080/metricas/professora/${professorId}/turmas`
+    `${API_BASE}/metricas/professora/${professorId}/turmas`
   );
   return res.data;
 };

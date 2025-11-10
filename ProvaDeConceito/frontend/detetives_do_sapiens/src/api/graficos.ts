@@ -1,4 +1,6 @@
 import axios from "axios";
+import { API_BASE } from "@/config/api";
+import { getHeaders } from "@/api/client";
 
 export interface DistribuicaoEstrelas {
   tipo_pista: string;
@@ -16,7 +18,7 @@ export interface GraficosTurma {
   tempoPorPista: TempoPorPista[];
 }
 
-export const getGraficosTurma = async (turmaId: number): Promise<GraficosTurma> => {
-  const res = await axios.get(`http://localhost:8080/metricas/turma/${turmaId}/graficos`);
+export async function getGraficosTurma(turmaId: number): Promise<GraficosTurma> {
+  const res = await axios.get(`${API_BASE}/metricas/turma/${turmaId}/graficos`);
   return res.data;
-};
+}

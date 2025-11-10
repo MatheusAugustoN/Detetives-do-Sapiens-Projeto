@@ -1,4 +1,5 @@
 import axios from "axios";
+import { API_BASE } from "@/config/api";
 
 export interface TentativaPayload {
   sessaoId: number;
@@ -9,7 +10,7 @@ export interface TentativaPayload {
 }
 
 export const registrarTentativa = async (data: TentativaPayload, token?: string) => {
-  const res = await axios.post("http://localhost:8080/tentativas", data, {
+  const res = await axios.post(`${API_BASE}/tentativas`, data, {
     headers: { Authorization: token ? `Bearer ${token}` : undefined },
   });
   return res.data;

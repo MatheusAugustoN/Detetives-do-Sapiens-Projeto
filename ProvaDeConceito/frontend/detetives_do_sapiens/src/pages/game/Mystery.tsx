@@ -4,6 +4,7 @@ import { PillButton } from "@/components/PillButton";
 import { useTentativas } from "@/hooks/useTentativas";
 import { usePistaUso } from "@/hooks/usePistaUso";
 import { useProgresso } from "@/hooks/useProgresso";
+import { API_BASE } from "@/api/client";
 
 interface Pista {
   id: number;
@@ -45,7 +46,6 @@ const Mystery = () => {
   const [showSuccessPopup, setShowSuccessPopup] = useState(false);
   const [inicioTentativa, setInicioTentativa] = useState<number>(Date.now());
 
-  // ⭐ Estado adicional: registra quais mistérios foram resolvidos
   const [mistériosResolvidos, setMistériosResolvidos] = useState<boolean[]>(
     () => (sessao?.misterios ? new Array(sessao.misterios.length).fill(false) : [])
   );
@@ -71,6 +71,9 @@ const Mystery = () => {
   const pistas = misterio.pistas;
   const respostas = misterio.respostas.filter((r) => !removedAnswers.includes(r.id));
 
+  const getFullUrl = (path: string) =>
+    path.startsWith("http") ? path : `${API_BASE}${path}`;
+
   useEffect(() => {
     setInicioTentativa(Date.now());
     setRemovedAnswers([]);
@@ -84,7 +87,7 @@ const Mystery = () => {
         resolvido: false,
       },
       {
-        onSuccess: (progressoCriado) => {
+        onSuccess: () => {
           const primeiraPista = misterio.pistas[0];
           if (primeiraPista) {
             pistaMutation.mutate({
@@ -99,18 +102,14 @@ const Mystery = () => {
     );
   }, [misterioIndex]);
 
-
-  // === Reprodução de áudio e registro de pista ===
   const handlePlayAudio = (url: string, pistaId?: number) => {
     if (currentAudio) {
       currentAudio.pause();
       setCurrentAudio(null);
     }
-
-    const audio = new Audio(url);
+    const audio = new Audio(getFullUrl(url));
     audio.play().catch(() => console.log("Erro ao reproduzir áudio"));
     setCurrentAudio(audio);
-
     if (pistaId) {
       pistaMutation.mutate({
         sessaoMisterioId: misterio.sessaoMisterioId,
@@ -121,7 +120,6 @@ const Mystery = () => {
     }
   };
 
-  // === Clique em resposta ===
   const handleAnswerClick = (resposta: Resposta) => {
     if (currentAudio) {
       currentAudio.pause();
@@ -142,8 +140,6 @@ const Mystery = () => {
 
     if (resposta.status) {
       setShowSuccessPopup(true);
-
-      // ✅ Marca o mistério como resolvido
       setMistériosResolvidos((prev) =>
         prev.map((v, i) => (i === misterioIndex ? true : v))
       );
@@ -156,12 +152,10 @@ const Mystery = () => {
         resolvido: true,
       });
     } else {
-      // Reduz 1 ponto por erro (mínimo 0)
       setPontuacoesPorMisterio((prev) =>
         prev.map((p, i) => (i === misterioIndex ? Math.max(p - 1, 0) : p))
       );
 
-      // Exibe nova pista se houver
       if (currentClueIndex < pistas.length - 1) {
         const novaPista = pistas[currentClueIndex + 1];
         pistaMutation.mutate({
@@ -196,7 +190,6 @@ const Mystery = () => {
     }
   };
 
-  // === Renderiza pistas ===
   const renderPista = (pista: Pista) => {
     const registrar = () =>
       pistaMutation.mutate({
@@ -229,7 +222,7 @@ const Mystery = () => {
         return (
           <div className="flex justify-center items-center w-full h-full">
             <img
-              src={pista.conteudo}
+              src={getFullUrl(pista.conteudo)}
               alt="Pista visual"
               className="max-h-40 rounded-lg cursor-pointer"
               onClick={registrar}
@@ -257,7 +250,7 @@ const Mystery = () => {
       case "IMAGEM":
         return (
           <img
-            src={r.descricao}
+            src={getFullUrl(r.descricao)}
             alt="Resposta"
             className="w-full h-full flex justify-center items-center p-[15px]"
           />
@@ -276,7 +269,6 @@ const Mystery = () => {
         Mistério {misterioIndex + 1}: {misterio.titulo}
       </h1>
 
-      {/* Pistas */}
       <div className="flex flex-grow-[2] bg-white/80 border-2 border-black rounded-2xl p-6 gap-6 w-full">
         {pistas.slice(0, currentClueIndex + 1).map((p) => (
           <div
@@ -288,7 +280,6 @@ const Mystery = () => {
         ))}
       </div>
 
-      {/* Respostas */}
       <div className="flex-grow grid grid-cols-2 md:grid-cols-4 gap-6 w-full mt-6 text-lg md:text-xl lg:text-5xl">
         {respostas.map((r) => (
           <button
@@ -301,7 +292,6 @@ const Mystery = () => {
         ))}
       </div>
 
-      {/* Popup */}
       {showSuccessPopup && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
           <div className="bg-white border-4 border-black rounded-3xl p-8 text-center w-[90%] max-w-4xl">
