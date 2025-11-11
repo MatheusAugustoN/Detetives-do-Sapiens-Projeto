@@ -16,7 +16,8 @@ CREATE TABLE IF NOT EXISTS pergunta_prova (
     );
 
 CREATE TABLE IF NOT EXISTS professores (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+   id BIGINT AUTO_INCREMENT PRIMARY KEY,
+   nome VARCHAR(255) NOT NULL,
     email VARCHAR(255) NOT NULL UNIQUE,
     hash_senha VARCHAR(255) NOT NULL
     );
@@ -76,4 +77,45 @@ CREATE TABLE IF NOT EXISTS sessao_misterios (
   FOREIGN KEY (sessao_id) REFERENCES sessoes(id_sessao) ON DELETE CASCADE,
   FOREIGN KEY (misterio_id) REFERENCES misterios(id) ON DELETE CASCADE
 );
+
+
+CREATE TABLE IF NOT EXISTS progresso (
+     id BIGINT AUTO_INCREMENT PRIMARY KEY,
+     sessao_misterio_id BIGINT UNIQUE NOT NULL,
+     pontuacaoObtida INT DEFAULT 0,
+     tempoResolucaoMs BIGINT DEFAULT 0,
+     resolvido BOOLEAN DEFAULT FALSE,
+     FOREIGN KEY (sessao_misterio_id) REFERENCES sessao_misterios(id) ON DELETE CASCADE
+);
+
+
+
+CREATE TABLE IF NOT EXISTS Tentativa (
+     id BIGINT AUTO_INCREMENT PRIMARY KEY,
+     progressoId BIGINT NOT NULL,
+     misterioId BIGINT NOT NULL,
+     alternativaEscolhida VARCHAR(255) NOT NULL,
+    correta BOOLEAN NOT NULL,
+    tempoRespostaMs BIGINT,
+    dataHora DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_tentativa_progresso
+    FOREIGN KEY (progressoId) REFERENCES Progresso(id)
+    ON DELETE CASCADE,
+    CONSTRAINT fk_tentativa_misterio
+    FOREIGN KEY (misterioId) REFERENCES misterios(id)
+    ON DELETE CASCADE
+    );
+
+
+CREATE TABLE IF NOT EXISTS pistauso (
+                                        id BIGINT AUTO_INCREMENT PRIMARY KEY,
+                                        progresso_id BIGINT NOT NULL,
+                                        sessao_misterio_id BIGINT NOT NULL,
+                                        pista_id BIGINT NOT NULL,
+                                        ordem INT,
+                                        data_hora DATETIME DEFAULT CURRENT_TIMESTAMP,
+                                        tipo_pista VARCHAR(50),
+    FOREIGN KEY (progresso_id) REFERENCES progresso(id) ON DELETE CASCADE,
+    FOREIGN KEY (sessao_misterio_id) REFERENCES sessao_misterios(id) ON DELETE CASCADE
+    );
 

@@ -7,6 +7,7 @@ import app.model.Resposta;
 
 import app.model.dto.AvaliacaoRequestDto;
 import app.model.dto.MisterioResponseDto;
+import app.model.dto.PistaDto;
 import app.repository.MisterioRepository;
 import app.repository.PistaRepository;
 import app.repository.RespostaRepository;
@@ -14,10 +15,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.util.Collections;
-import java.util.List;
-import java.util.NoSuchElementException;
-import java.util.Random;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @Service
@@ -100,6 +98,17 @@ public class MisterioService {
     }
 
     public MisterioResponseDto listarMisterioSessao(Long sessaoId) {
-        return new MisterioResponseDto();
+        List<Misterio> misterio = misterioRepository.buscarPorSessao(sessaoId);
+        Misterio misterio1 = misterio.get(0);
+        List<PistaDto>  pistas = new ArrayList<>();
+
+        return new MisterioResponseDto(misterio1.getId(),
+                misterio1.getTitulo(),
+                misterio1.getPistas()
+                        .stream()
+                        .map(Pista::getConteudo)
+                        .toList(),
+                pistas
+                );
     }
 }

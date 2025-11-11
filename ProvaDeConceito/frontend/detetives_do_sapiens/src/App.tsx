@@ -13,6 +13,7 @@ import TurmasList from "./pages/professora/turmas/Index";
 import CadastrarTurma from "./pages/professora/turmas/Cadastrar";
 import Login from "./pages/Login";
 import Mystery from "./pages/game/Mystery";
+import AcompanharDesempenho from "./pages/professora/acompanhar-desempenho/Index";
 
 const queryClient = new QueryClient();
 
@@ -63,6 +64,14 @@ export default function App() {
                                 element={
                                     <RequireAuth>
                                         <CadastrarTurma />
+                                    </RequireAuth>
+                                }
+                            />
+                            <Route
+                                path="/professora/acompanhar-desempenho"
+                                element={
+                                    <RequireAuth>
+                                        <AcompanharDesempenho />
                                     </RequireAuth>
                                 }
                             />
