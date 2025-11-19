@@ -1,0 +1,1 @@
+As barras representam dezenas. Cada barra tem 10 cubinhos.

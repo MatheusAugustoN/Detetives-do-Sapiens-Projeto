@@ -58,7 +58,7 @@ const AcompanharDesempenho = () => {
   return (
     <div
       className="min-h-screen flex flex-col items-center justify-between bg-cover bg-center bg-no-repeat p-6"
-      style={{ backgroundImage: "url('/assets/background_image.png')" }}
+      style={{ backgroundImage: `url(${import.meta.env.BASE_URL}assets/background_image.png)` }}
     >
       <div className="w-full max-w-5xl bg-white/70 rounded-3xl border-4 border-black p-6 shadow-lg">
         <DesempenhoHeader />

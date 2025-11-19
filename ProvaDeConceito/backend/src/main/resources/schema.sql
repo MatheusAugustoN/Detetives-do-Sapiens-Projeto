@@ -99,7 +99,7 @@ CREATE TABLE IF NOT EXISTS Tentativa (
     tempoRespostaMs BIGINT,
     dataHora DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT fk_tentativa_progresso
-    FOREIGN KEY (progressoId) REFERENCES Progresso(id)
+    FOREIGN KEY (progressoId) REFERENCES progresso(id)
     ON DELETE CASCADE,
     CONSTRAINT fk_tentativa_misterio
     FOREIGN KEY (misterioId) REFERENCES misterios(id)

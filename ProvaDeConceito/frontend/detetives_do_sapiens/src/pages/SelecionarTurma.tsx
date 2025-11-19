@@ -1,16 +1,45 @@
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { PillButton } from "@/components/PillButton";
 import { useListAllTurmas } from "@/hooks/useTurmas";
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Volume2 } from "lucide-react";
-import {Sessao} from "@/api/sessao.ts";
-import {useCreateSession} from "@/hooks/useSessao.ts";
+import { Sessao } from "@/api/sessao.ts";
+import { useCreateSession } from "@/hooks/useSessao.ts";
+
 
 const SelecionarTurma = () => {
     const navigate = useNavigate();
     const { data: turmas, isLoading, error } = useListAllTurmas();
     const [selectedTurma, setSelectedTurma] = useState<number | null>(null);
     const { startSession, sessao, loading: creating, error: createError } = useCreateSession();
+    const videoRef = useRef<HTMLVideoElement>(null);
+    const location = useLocation();
+
+    useEffect(() => {
+        const videoElement = videoRef.current;
+        if (!videoElement) return;
+
+        const handleVideoEnd = () => {
+            videoElement.currentTime = 0;
+            videoElement.play().catch(() => { });
+        };
+
+        videoElement.addEventListener("ended", handleVideoEnd);
+
+        // Força reload e play sempre que o componente monta ou a rota muda
+        videoElement.load();
+        videoElement.play().catch(error => {
+            console.warn("Autoplay bloqueado:", error);
+        });
+
+        return () => {
+            videoElement.removeEventListener("ended", handleVideoEnd);
+            videoElement.pause();
+            videoElement.src = '';
+            videoElement.load();
+        };
+    }, [location.pathname]);
+
 
     const getTurnoDisplay = (turno: string) => {
         switch (turno) {
@@ -27,7 +56,7 @@ const SelecionarTurma = () => {
             if (turma) {
                 try {
                     const novaSessao = await startSession(turma);
-                    navigate("/jogo/misterio", { state: {sessao: novaSessao } });
+                    navigate("/jogo/misterio", { state: { sessao: novaSessao } });
                 } catch (e) {
                     console.error("Erro ao criar sessão:", e);
                 }
@@ -39,13 +68,14 @@ const SelecionarTurma = () => {
         <div className="relative min-h-screen flex flex-col items-center p-8 overflow-hidden">
             {/* Background em vídeo */}
             <video
+                key={location.pathname}
+                ref={videoRef}
                 autoPlay
-                loop
                 muted
                 playsInline
                 className="absolute top-0 left-0 w-full h-full object-cover -z-10"
             >
-                <source src="/assets/video_background2.mp4" type="video/mp4" />
+                <source src="DetetivesDoSapiens/assets/video_background2.mp4" type="video/mp4" />
             </video>
 
             {/* Overlay leve para contraste */}
@@ -95,19 +125,17 @@ const SelecionarTurma = () => {
                         {turmas.map((turma) => (
                             <div
                                 key={turma.id}
-                                className={`bg-white border-2 rounded-3xl p-6 cursor-pointer transition-all duration-200 ${
-                                    selectedTurma === turma.id
-                                        ? 'border-pill-border bg-pill-yellow/10 shadow-[2px_4px_0px_rgba(0,0,0,0.35)]'
-                                        : 'border-content-border hover:border-pill-border'
-                                }`}
+                                className={`bg-white border-2 rounded-3xl p-6 cursor-pointer transition-all duration-200 ${selectedTurma === turma.id
+                                    ? 'border-pill-border bg-pill-yellow/10 shadow-[2px_4px_0px_rgba(0,0,0,0.35)]'
+                                    : 'border-content-border hover:border-pill-border'
+                                    }`}
                                 onClick={() => setSelectedTurma(turma.id)}
                             >
                                 <div className="text-center">
-                                    <div className={`inline-block px-4 py-2 rounded-full border-2 font-extrabold mb-4 ${
-                                        selectedTurma === turma.id
-                                            ? 'bg-pill-yellow text-pill-text border-pill-border'
-                                            : 'bg-background text-pill-text border-content-border'
-                                    }`}>
+                                    <div className={`inline-block px-4 py-2 rounded-full border-2 font-extrabold mb-4 ${selectedTurma === turma.id
+                                        ? 'bg-pill-yellow text-pill-text border-pill-border'
+                                        : 'bg-background text-pill-text border-content-border'
+                                        }`}>
                                         {turma.nome}
                                     </div>
                                     <p className="text-pill-text font-semibold">

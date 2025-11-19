@@ -30,7 +30,7 @@ export default function App() {
                 <Toaster />
                 <Sonner />
                 <AuthProvider>
-                    <BrowserRouter>
+                    <BrowserRouter basename="/DetetivesDoSapiens">
                         <Routes>
                             <Route path="/" element={<Index />} />
                             <Route path="/selecionar-turma" element={<SelecionarTurma />} />

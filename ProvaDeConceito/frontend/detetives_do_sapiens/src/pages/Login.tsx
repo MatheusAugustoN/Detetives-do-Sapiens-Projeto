@@ -80,7 +80,7 @@ export default function Login() {
   return (
     <div
       className="min-h-screen bg-background flex items-center justify-center p-6 bg-cover bg-center bg-no-repeat"
-      style={{ backgroundImage: "url('/assets/background_image.png')" }}
+      style={{ backgroundImage: `url(${import.meta.env.BASE_URL}assets/background_image.png)` }}
     >
       <div className="w-full max-w-md rounded-3xl border-2 border-content-border bg-content-bg p-8 relative">
         <div className="mb-6 text-center">

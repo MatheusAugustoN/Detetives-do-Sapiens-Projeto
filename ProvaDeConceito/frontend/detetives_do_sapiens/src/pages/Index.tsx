@@ -1,20 +1,50 @@
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
+import { useRef, useEffect } from 'react';
 import { PillButton } from "@/components/PillButton";
 
 const Index = () => {
   const navigate = useNavigate();
 
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const location = useLocation();
+
+  useEffect(() => {
+    const videoElement = videoRef.current;
+    if (!videoElement) return;
+
+    const handleVideoEnd = () => {
+      videoElement.currentTime = 0;
+      videoElement.play().catch(() => { });
+    };
+
+    videoElement.addEventListener("ended", handleVideoEnd);
+
+    // Força reload e play sempre que o componente monta ou a rota muda
+    videoElement.load();
+    videoElement.play().catch(error => {
+      console.warn("Autoplay bloqueado:", error);
+    });
+
+    return () => {
+      videoElement.removeEventListener("ended", handleVideoEnd);
+      videoElement.pause();
+      videoElement.src = '';
+      videoElement.load();
+    };
+  }, [location.pathname]);
+
   return (
     <div className="relative min-h-screen flex flex-col items-center justify-center p-8 overflow-hidden">
       {/* Vídeo de fundo */}
       <video
+        key={location.pathname}
+        ref={videoRef}
         autoPlay
-        loop
         muted
         playsInline
         className="absolute inset-0 w-full h-full object-cover -z-10"
       >
-        <source src="/assets/video_index.mp4" type="video/mp4" />
+        <source src="DetetivesDoSapiens/assets/video_index.mp4" type="video/mp4" />
         Seu navegador não suporta vídeos em HTML5.
       </video>
 
