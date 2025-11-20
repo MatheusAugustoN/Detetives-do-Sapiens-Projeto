@@ -1,0 +1,117 @@
+Index: ProvaDeConceito/backend/src/main/resources/schema.sql
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>CREATE TABLE IF NOT EXISTS alternativas_prova (\r\n    id_alternativas BIGINT AUTO_INCREMENT PRIMARY KEY,\r\n    opcao1 VARCHAR(100) NOT NULL,\r\n    opcao2 VARCHAR(100) NOT NULL,\r\n    opcao3 VARCHAR(100) NOT NULL,\r\n    opcao4 VARCHAR(100) NOT NULL\r\n    );\r\n\r\nCREATE TABLE IF NOT EXISTS pergunta_prova (\r\n    id_perguntas BIGINT AUTO_INCREMENT PRIMARY KEY,\r\n    texto VARCHAR(200) NOT NULL UNIQUE,\r\n    imagemUrl VARCHAR(200) NOT NULL,\r\n    audioUrl VARCHAR(200) NOT NULL,\r\n    alternativas_id BIGINT NOT NULL,\r\n    FOREIGN KEY (alternativas_id) REFERENCES alternativas_prova(id_alternativas)\r\n    );\r\n\r\nCREATE TABLE IF NOT EXISTS professores (\r\n   id BIGINT AUTO_INCREMENT PRIMARY KEY,\r\n   nome VARCHAR(255) NOT NULL,\r\n    email VARCHAR(255) NOT NULL UNIQUE,\r\n    hash_senha VARCHAR(255) NOT NULL\r\n    );\r\n\r\nCREATE TABLE IF NOT EXISTS turmas (\r\n    id BIGINT AUTO_INCREMENT PRIMARY KEY,\r\n    nome VARCHAR(255) NOT NULL,\r\n    ano INT NOT NULL,\r\n    turno VARCHAR(50) NOT NULL,\r\n    professor_id BIGINT NOT NULL,\r\n    CONSTRAINT fk_turmas_professor\r\n    FOREIGN KEY (professor_id) REFERENCES professores(id)\r\n    ON DELETE CASCADE\r\n    ON UPDATE CASCADE\r\n    );\r\n\r\nCREATE TABLE IF NOT EXISTS misterios (\r\n    id BIGINT AUTO_INCREMENT PRIMARY KEY,\r\n    titulo VARCHAR(255) NOT NULL\r\n    );\r\n\r\nCREATE TABLE IF NOT EXISTS pistas (\r\n    id BIGINT AUTO_INCREMENT PRIMARY KEY,\r\n    conteudo TEXT NOT NULL,\r\n    tipo VARCHAR(50) NOT NULL,\r\n    misterio_id BIGINT NOT NULL,\r\n    CONSTRAINT fk_pista_misterio\r\n    FOREIGN KEY (misterio_id) REFERENCES misterios(id)\r\n    ON DELETE CASCADE\r\n    );\r\n\r\nCREATE TABLE IF NOT EXISTS respostas (\r\n    id BIGINT AUTO_INCREMENT PRIMARY KEY,\r\n    descricao TEXT NOT NULL,\r\n    ordem INT NOT NULL,\r\n    tipo VARCHAR(50) NOT NULL,\r\n    misterio_id BIGINT NOT NULL,\r\n    status BOOLEAN NOT NULL,\r\n    CONSTRAINT fk_resposta_misterio\r\n    FOREIGN KEY (misterio_id) REFERENCES misterios(id)\r\n    ON DELETE CASCADE\r\n    );\r\n\r\nCREATE TABLE IF NOT EXISTS sessoes (\r\n    id_sessao BIGINT AUTO_INCREMENT PRIMARY KEY,\r\n    turma_id BIGINT NOT NULL,\r\n    status_sessao VARCHAR(50) NOT NULL DEFAULT 'ATIVA',\r\n    CONSTRAINT fk_sessao_turma\r\n    FOREIGN KEY (turma_id) REFERENCES turmas(id)\r\n    ON DELETE CASCADE\r\n    );\r\n\r\nCREATE TABLE IF NOT EXISTS sessao_misterios (\r\n  id BIGINT AUTO_INCREMENT PRIMARY KEY,\r\n  sessao_id BIGINT NOT NULL,\r\n  misterio_id BIGINT NOT NULL,\r\n  FOREIGN KEY (sessao_id) REFERENCES sessoes(id_sessao) ON DELETE CASCADE,\r\n  FOREIGN KEY (misterio_id) REFERENCES misterios(id) ON DELETE CASCADE\r\n);\r\n\r\n\r\nCREATE TABLE IF NOT EXISTS progresso (\r\n     id BIGINT AUTO_INCREMENT PRIMARY KEY,\r\n     sessao_misterio_id BIGINT UNIQUE NOT NULL,\r\n     pontuacaoObtida INT DEFAULT 0,\r\n     tempoResolucaoMs BIGINT DEFAULT 0,\r\n     resolvido BOOLEAN DEFAULT FALSE,\r\n     FOREIGN KEY (sessao_misterio_id) REFERENCES sessao_misterios(id) ON DELETE CASCADE\r\n);\r\n\r\n\r\n\r\nCREATE TABLE IF NOT EXISTS Tentativa (\r\n     id BIGINT AUTO_INCREMENT PRIMARY KEY,\r\n     progressoId BIGINT NOT NULL,\r\n     misterioId BIGINT NOT NULL,\r\n     alternativaEscolhida VARCHAR(255) NOT NULL,\r\n    correta BOOLEAN NOT NULL,\r\n    tempoRespostaMs BIGINT,\r\n    dataHora DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,\r\n    CONSTRAINT fk_tentativa_progresso\r\n    FOREIGN KEY (progressoId) REFERENCES Progresso(id)\r\n    ON DELETE CASCADE,\r\n    CONSTRAINT fk_tentativa_misterio\r\n    FOREIGN KEY (misterioId) REFERENCES misterios(id)\r\n    ON DELETE CASCADE\r\n    );\r\n\r\n\r\nCREATE TABLE IF NOT EXISTS pistauso (\r\n                                        id BIGINT AUTO_INCREMENT PRIMARY KEY,\r\n                                        progresso_id BIGINT NOT NULL,\r\n                                        sessao_misterio_id BIGINT NOT NULL,\r\n                                        pista_id BIGINT NOT NULL,\r\n                                        ordem INT,\r\n                                        data_hora DATETIME DEFAULT CURRENT_TIMESTAMP,\r\n                                        tipo_pista VARCHAR(50),\r\n    FOREIGN KEY (progresso_id) REFERENCES progresso(id) ON DELETE CASCADE,\r\n    FOREIGN KEY (sessao_misterio_id) REFERENCES sessao_misterios(id) ON DELETE CASCADE\r\n    );\r\n\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/ProvaDeConceito/backend/src/main/resources/schema.sql b/ProvaDeConceito/backend/src/main/resources/schema.sql
+--- a/ProvaDeConceito/backend/src/main/resources/schema.sql	(revision b35da9935a886166b603a4aa5495f375eee46d81)
++++ b/ProvaDeConceito/backend/src/main/resources/schema.sql	(date 1763074344840)
+@@ -99,7 +99,7 @@
+     tempoRespostaMs BIGINT,
+     dataHora DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+     CONSTRAINT fk_tentativa_progresso
+-    FOREIGN KEY (progressoId) REFERENCES Progresso(id)
++    FOREIGN KEY (progressoId) REFERENCES progresso(id)
+     ON DELETE CASCADE,
+     CONSTRAINT fk_tentativa_misterio
+     FOREIGN KEY (misterioId) REFERENCES misterios(id)
+Index: ProvaDeConceito/backend/src/main/resources/static/Direção-1/Dicas/DicaTextoGato.txt
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/ProvaDeConceito/backend/src/main/resources/static/Direção-1/Dicas/DicaTextoGato.txt b/ProvaDeConceito/backend/src/main/resources/static/Direção-1/Dicas/DicaTextoGato.txt
+new file mode 100644
+--- /dev/null	(date 1763491605506)
++++ b/ProvaDeConceito/backend/src/main/resources/static/Direção-1/Dicas/DicaTextoGato.txt	(date 1763491605506)
+@@ -0,0 +1,1 @@
++Observe quem está acima do outro objeto.
+\ No newline at end of file
+Index: ProvaDeConceito/backend/src/main/resources/static/Cubos-2/Dicas/DicaTexto48.txt
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/ProvaDeConceito/backend/src/main/resources/static/Cubos-2/Dicas/DicaTexto48.txt b/ProvaDeConceito/backend/src/main/resources/static/Cubos-2/Dicas/DicaTexto48.txt
+new file mode 100644
+--- /dev/null	(date 1763491605810)
++++ b/ProvaDeConceito/backend/src/main/resources/static/Cubos-2/Dicas/DicaTexto48.txt	(date 1763491605810)
+@@ -0,0 +1,1 @@
++As barras representam dezenas. Cada barra tem 10 cubinhos.
+\ No newline at end of file
+Index: ProvaDeConceito/backend/src/main/java/app/security/MyUserDetailsService.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package app.security;\r\n\r\nimport app.service.AutenticacaoService;\r\nimport org.springframework.security.core.userdetails.User;\r\nimport org.springframework.security.core.userdetails.UserDetails;\r\nimport org.springframework.security.core.userdetails.UserDetailsService;\r\nimport org.springframework.security.core.userdetails.UsernameNotFoundException;\r\nimport org.springframework.stereotype.Service;\r\n\r\nimport java.util.Collections;\r\n\r\n@Service\r\npublic class MyUserDetailsService implements UserDetailsService {\r\n\r\n    private final AutenticacaoService autenticacaoService;\r\n\r\n    public MyUserDetailsService(AutenticacaoService autenticacaoService) {\r\n        this.autenticacaoService = autenticacaoService;\r\n    }\r\n\r\n    @Override\r\n    public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {\r\n        boolean existe = autenticacaoService.emailExiste(email); // você pode criar esse método\r\n        if (!existe) {\r\n            throw new UsernameNotFoundException(\"Usuário não encontrado: \" + email);\r\n        }\r\n        return new User(email, \"\", Collections.emptyList());\r\n    }\r\n}\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/ProvaDeConceito/backend/src/main/java/app/security/MyUserDetailsService.java b/ProvaDeConceito/backend/src/main/java/app/security/MyUserDetailsService.java
+--- a/ProvaDeConceito/backend/src/main/java/app/security/MyUserDetailsService.java	(revision b35da9935a886166b603a4aa5495f375eee46d81)
++++ b/ProvaDeConceito/backend/src/main/java/app/security/MyUserDetailsService.java	(date 1763074197653)
+@@ -1,6 +1,7 @@
+ package app.security;
+ 
+ import app.service.AutenticacaoService;
++import lombok.RequiredArgsConstructor;
+ import org.springframework.security.core.userdetails.User;
+ import org.springframework.security.core.userdetails.UserDetails;
+ import org.springframework.security.core.userdetails.UserDetailsService;
+@@ -9,6 +10,7 @@
+ 
+ import java.util.Collections;
+ 
++
+ @Service
+ public class MyUserDetailsService implements UserDetailsService {
+ 
+Index: ProvaDeConceito/backend/src/main/resources/static/Direção-3/Dicas/DicaTextoBola.txt
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/ProvaDeConceito/backend/src/main/resources/static/Direção-3/Dicas/DicaTextoBola.txt b/ProvaDeConceito/backend/src/main/resources/static/Direção-3/Dicas/DicaTextoBola.txt
+new file mode 100644
+--- /dev/null	(date 1763491606254)
++++ b/ProvaDeConceito/backend/src/main/resources/static/Direção-3/Dicas/DicaTextoBola.txt	(date 1763491606254)
+@@ -0,0 +1,1 @@
++Olhe para a parte de baixo da cena.
+\ No newline at end of file
+Index: ProvaDeConceito/backend/src/main/resources/static/Cubos-1/Dicas/DicaTexto342.txt
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/ProvaDeConceito/backend/src/main/resources/static/Cubos-1/Dicas/DicaTexto342.txt b/ProvaDeConceito/backend/src/main/resources/static/Cubos-1/Dicas/DicaTexto342.txt
+new file mode 100644
+--- /dev/null	(date 1763491605702)
++++ b/ProvaDeConceito/backend/src/main/resources/static/Cubos-1/Dicas/DicaTexto342.txt	(date 1763491605702)
+@@ -0,0 +1,1 @@
++Observe quantas placas grandes aparecem. Elas valem 100.	
+\ No newline at end of file
+Index: ProvaDeConceito/backend/src/main/resources/static/Cubos-3/Dicas/DicaTexto1032.txt
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/ProvaDeConceito/backend/src/main/resources/static/Cubos-3/Dicas/DicaTexto1032.txt b/ProvaDeConceito/backend/src/main/resources/static/Cubos-3/Dicas/DicaTexto1032.txt
+new file mode 100644
+--- /dev/null	(date 1763491605442)
++++ b/ProvaDeConceito/backend/src/main/resources/static/Cubos-3/Dicas/DicaTexto1032.txt	(date 1763491605442)
+@@ -0,0 +1,1 @@
++O bloco grande representa 1000.
+\ No newline at end of file
+Index: ProvaDeConceito/backend/src/main/resources/static/Direção-2/Dicas/DicaTextoLivro.txt
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/ProvaDeConceito/backend/src/main/resources/static/Direção-2/Dicas/DicaTextoLivro.txt b/ProvaDeConceito/backend/src/main/resources/static/Direção-2/Dicas/DicaTextoLivro.txt
+new file mode 100644
+--- /dev/null	(date 1763491605930)
++++ b/ProvaDeConceito/backend/src/main/resources/static/Direção-2/Dicas/DicaTextoLivro.txt	(date 1763491605930)
+@@ -0,0 +1,1 @@
++Veja se o objeto está fechado ou guardado por outro.
+\ No newline at end of file
