@@ -211,7 +211,7 @@ const Mystery = () => {
               className="flex items-center justify-center w-20 h-20 bg-pill-yellow border-2 border-black rounded-lg shadow-md hover:bg-yellow-400 transition"
             >
               <img
-                src="/assets/audio_playing.gif"
+                src={getFullUrl("/assets/audio_playing.gif")}
                 alt="Reproduzindo áudio"
                 className="h-10 w-10"
               />
@@ -246,7 +246,7 @@ const Mystery = () => {
   const renderResposta = (r: Resposta) => {
     switch (r.tipo) {
       case "AUDIO":
-        return <img src="/assets/audio_playing.gif" alt="Reproduzir áudio" className="h-8 w-8" />;
+        return <img src={getFullUrl("/assets/audio_playing.gif")} alt="Reproduzir áudio" className="h-8 w-8" />;
       case "IMAGEM":
         return (
           <img
