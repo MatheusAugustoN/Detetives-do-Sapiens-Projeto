@@ -34,7 +34,7 @@ interface Sessao {
   misterios: Misterio[];
 }
 
-const audioUrl = API_BASE + "/assets/audio_playing.gif";
+const audioUrl = `${import.meta.env.BASE_URL}assets/audio_playing.gif`;
 
 const Mystery = () => {
   const navigate = useNavigate();
