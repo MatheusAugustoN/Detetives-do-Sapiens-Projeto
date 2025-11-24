@@ -5,6 +5,7 @@ import { useState, useRef, useEffect } from "react";
 import { Volume2 } from "lucide-react";
 import { Sessao } from "@/api/sessao.ts";
 import { useCreateSession } from "@/hooks/useSessao.ts";
+import backgroundVideo from "@/assets/video_background2.mp4"
 
 
 const SelecionarTurma = () => {
@@ -75,7 +76,7 @@ const SelecionarTurma = () => {
                 playsInline
                 className="absolute top-0 left-0 w-full h-full object-cover -z-10"
             >
-                <source src="DetetivesDoSapiens/assets/video_background2.mp4" type="video/mp4" />
+                <source src={backgroundVideo} type="video/mp4" />
             </video>
 
             {/* Overlay leve para contraste */}

@@ -1,6 +1,7 @@
 import { useNavigate, useLocation } from "react-router-dom";
 import { useRef, useEffect } from 'react';
 import { PillButton } from "@/components/PillButton";
+import backgroundVideo from "@/assets/video_index.mp4"
 
 const Index = () => {
   const navigate = useNavigate();
@@ -44,7 +45,7 @@ const Index = () => {
         playsInline
         className="absolute inset-0 w-full h-full object-cover -z-10"
       >
-        <source src="DetetivesDoSapiens/assets/video_index.mp4" type="video/mp4" />
+        <source src={backgroundVideo} type="video/mp4" />
         Seu navegador não suporta vídeos em HTML5.
       </video>
 

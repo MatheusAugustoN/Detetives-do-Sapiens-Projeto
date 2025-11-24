@@ -6,6 +6,7 @@ import { PillButton } from "@/components/PillButton";
 import { TurmaDetalheModal } from "@/components/TurmaDetalheModal";
 import { getDesempenhoTurmas, DesempenhoTurma } from "@/api/desempenho";
 import { useAuth } from "@/contexts/AuthContext";
+import imagem from "@/assets/background_image.png"
 
 const AcompanharDesempenho = () => {
   const [ordem, setOrdem] = useState<"melhor" | "pior">("melhor");
@@ -58,7 +59,7 @@ const AcompanharDesempenho = () => {
   return (
     <div
       className="min-h-screen flex flex-col items-center justify-between bg-cover bg-center bg-no-repeat p-6"
-      style={{ backgroundImage: `url(${import.meta.env.BASE_URL}assets/background_image.png)` }}
+      style={{ backgroundImage: `url(${imagem})` }}
     >
       <div className="w-full max-w-5xl bg-white/70 rounded-3xl border-4 border-black p-6 shadow-lg">
         <DesempenhoHeader />

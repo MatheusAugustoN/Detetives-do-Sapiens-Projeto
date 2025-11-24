@@ -5,6 +5,7 @@ import { LoadingOverlay } from "@/components/LoadingOverlay";
 import { SuccessDialog } from "@/components/Dialog";
 import { useCreateTurma } from "@/hooks/useTurmas";
 import { useAuth } from "@/contexts/AuthContext";
+import imagem from "@/assets/background_image.png"
 
 interface FormData {
   nome: string;
@@ -92,7 +93,7 @@ const CadastrarTurma = () => {
     <>
       <div
         className="min-h-screen bg-cover bg-center bg-no-repeat flex flex-col items-center justify-center p-8"
-        style={{ backgroundImage: `url(${import.meta.env.BASE_URL}assets/background_image.png)` }}
+        style={{ backgroundImage: `url(${imagem})` }}
       >
         <div className="bg-content-bg border-2 border-content-border rounded-3xl p-8 w-full max-w-md">
           <div className="mb-8 text-center">

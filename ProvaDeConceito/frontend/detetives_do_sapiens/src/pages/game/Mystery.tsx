@@ -5,6 +5,7 @@ import { useTentativas } from "@/hooks/useTentativas";
 import { usePistaUso } from "@/hooks/usePistaUso";
 import { useProgresso } from "@/hooks/useProgresso";
 import { API_BASE } from "@/api/client";
+import imagem from "@/assets/background_image.png"
 
 interface Pista {
   id: number;
@@ -264,7 +265,7 @@ const Mystery = () => {
   return (
     <div
       className="flex flex-col h-screen bg-cover bg-center bg-no-repeat p-10"
-      style={{ backgroundImage: `url(${import.meta.env.BASE_URL}assets/background_image.png)` }}
+      style={{ backgroundImage: `url(${imagem})` }}
     >
       <h1 className="text-3xl font-extrabold text-center bg-white/70 rounded-lg p-2 mb-6">
         Mistério {misterioIndex + 1}: {misterio.titulo}
